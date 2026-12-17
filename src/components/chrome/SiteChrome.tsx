@@ -49,17 +49,17 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
       });
       tl.fromTo(
         ".js-pre-badge",
-        { scale: 0.8, rotate: -6, opacity: 0 },
-        { scale: 1, rotate: 0, opacity: 1, duration: 0.42, ease: "back.out(1.7)" }
+        { scale: 0.85, rotate: -5, opacity: 0 },
+        { scale: 1, rotate: 0, opacity: 1, duration: 0.22, ease: "back.out(1.6)" }
       )
         .to(".js-pre-badge", {
-          scale: 1.05,
-          duration: 0.28,
+          scale: 1.04,
+          duration: 0.12,
           ease: "power2.inOut",
         })
         .to(el, {
           yPercent: -108,
-          duration: 0.68,
+          duration: 0.38,
           ease: "power3.inOut",
         });
     }, preloaderRef);

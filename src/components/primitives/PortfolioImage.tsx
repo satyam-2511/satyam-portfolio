@@ -31,7 +31,7 @@ export function PortfolioImage({
         height={height || image.height || 900}
         sizes={sizes}
         priority={priority}
-        loading={priority ? undefined : "eager"}
+        loading={priority ? undefined : "lazy"}
         placeholder={hasBlur ? "blur" : "empty"}
         blurDataURL={image.blurDataUrl}
         className={className}
@@ -46,7 +46,7 @@ export function PortfolioImage({
       fill
       sizes={sizes}
       priority={priority}
-      loading={priority ? undefined : "eager"}
+      loading={priority ? undefined : "lazy"}
       placeholder={hasBlur ? "blur" : "empty"}
       blurDataURL={image.blurDataUrl}
       className={className}

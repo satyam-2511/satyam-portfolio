@@ -292,6 +292,7 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
             <PortfolioImage
               image={data.heroArtworkImage}
               sizes="(max-width: 743px) 82vw, 44vw"
+              priority
               className="object-cover"
             />
           </div>
@@ -305,6 +306,7 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
               alt: "Satyam UX wireframe notebook and design desk flat-lay",
             }}
             sizes="42vw"
+            priority
             className="object-cover"
           />
         </div>
