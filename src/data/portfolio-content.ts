@@ -39,6 +39,14 @@ export const navigationData: NavigationData = {
       },
     },
     {
+      label: "PROCESS",
+      href: "/#process",
+      hoverThumb: {
+        url: "/images/process-research.jpg",
+        alt: "UX research sticky notes and user journey flow",
+      },
+    },
+    {
       label: "WORK",
       href: "/#work-explorer",
       hoverThumb: {
@@ -57,14 +65,6 @@ export const navigationData: NavigationData = {
       },
     },
     {
-      label: "PROCESS",
-      href: "/#process",
-      hoverThumb: {
-        url: "/images/process-research.jpg",
-        alt: "UX research sticky notes and user journey flow",
-      },
-    },
-    {
       label: "CONTACT",
       href: "/#contact",
       hoverThumb: {
@@ -74,9 +74,9 @@ export const navigationData: NavigationData = {
     },
   ],
   footerLinks: [
+    { label: "PROCESS", href: "/#process" },
     { label: "WORK", href: "/#work-explorer" },
     { label: "ABOUT", href: "/#about" },
-    { label: "PROCESS", href: "/#process" },
     { label: "CONTACT", href: "/#contact" },
   ],
   footerHeadlineLines: ["DESIGN", "THAT STICKS"],
