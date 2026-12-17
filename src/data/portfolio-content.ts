@@ -20,7 +20,7 @@ export const siteSettings: SiteSettings = {
   enablePreloader: true,
   enableCustomCursor: true,
   defaultSeo: {
-    metaTitle: "SATYAM — Product Designer & UI/UX Portfolio",
+    metaTitle: "Satyam Sharma Portfolio",
     metaDescription:
       "Portfolio of Satyam, a product and UI/UX designer focused on understanding people, solving meaningful problems, and building thoughtful digital experiences.",
   },
