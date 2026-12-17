@@ -61,7 +61,7 @@ export const navigationData: NavigationData = {
       label: "ABOUT",
       href: "/#about",
       hoverThumb: {
-        url: "/images/portrait-satyam.jpg",
+        url: "/images/about-character.jpg",
         alt: "Portrait of Satyam, Product Designer",
       },
     },
@@ -1048,7 +1048,7 @@ export const homepageData: HomepageData = {
     "Product Designer & UI/UX Designer focused on understanding people, solving meaningful problems, and crafting digital experiences with warmth and clarity.",
   aboutTeaserCtaLabel: "MEET SATYAM",
   aboutTeaserImage: {
-    url: "/images/portrait-satyam.jpg",
+    url: "/images/about-character.jpg",
     alt: "Portrait of Satyam, Product Designer holding sketchbook and tablet",
   },
   contactCtaChip: "GET IN TOUCH",
@@ -1062,7 +1062,7 @@ export const aboutPageData: AboutPageData = {
   heroSubLine: "PRODUCT DESIGNER — UI/UX ARCHITECT",
   heroHandNote: "simple tools deserve thoughtful human craft.",
   portraitImage: {
-    url: "/images/portrait-satyam.jpg",
+    url: "/images/about-character.jpg",
     alt: "Portrait of Satyam, Product Designer",
   },
   deskCollageImage: {
