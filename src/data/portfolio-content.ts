@@ -14,6 +14,7 @@ export const siteSettings: SiteSettings = {
   roleTitle: "Product Designer & UI/UX Designer",
   location: "Bengaluru, India — Available Worldwide",
   email: "satyam.flowcrux@gmail.com",
+  phone: "+91 9304064540",
   availabilityText: "Open for Product Design Roles & Select Collaborations",
   copyrightText: "Copyright © 2026 Satyam Sharma. Designed & built with Next.js + GSAP.",
   enablePreloader: true,

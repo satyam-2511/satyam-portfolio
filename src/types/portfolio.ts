@@ -41,6 +41,7 @@ export interface SiteSettings {
   roleTitle: string;
   location: string;
   email: string;
+  phone?: string;
   availabilityText: string;
   copyrightText: string;
   enablePreloader: boolean;

@@ -100,29 +100,43 @@ export function ContactSheetForm({
       {/* Perforated Cream Notebook Sheet + Tilted Yellow Sticky Note */}
       <div className="relative z-20 max-w-[1100px] mx-auto mt-[3.5vw] max-[743px]:mt-[10vw]">
         {/* Tilted Yellow Sticky Note pinned top-right */}
-        <div className="md:absolute md:-top-[6vw] md:-right-[4vw] w-[26vw] max-[743px]:w-full max-[743px]:mb-[7vw] bg-[#F9D82C] text-[#5B3602] p-[2.2vw] max-[743px]:p-[6vw] rotate-[-4deg] max-[743px]:rotate-[-1.5deg] shadow-[0.5vw_0.8vw_0_rgba(0,0,0,0.22)] z-30">
-          <div className="w-[10vw] max-[743px]:w-[32vw] mx-auto -mt-[3.4vw] max-[743px]:-mt-[9vw] mb-[1vw]">
+        <div className="md:absolute md:-top-[7.8vw] md:-right-[4vw] w-[26vw] max-[743px]:w-full max-[743px]:mb-[7vw] bg-[#F9D82C] text-[#5B3602] p-[2vw] max-[743px]:p-[6vw] rotate-[-4deg] max-[743px]:rotate-[-1.5deg] shadow-[0.5vw_0.8vw_0_rgba(0,0,0,0.22)] z-30">
+          <div className="w-[10vw] max-[743px]:w-[32vw] mx-auto -mt-[3.2vw] max-[743px]:-mt-[9vw] mb-[0.9vw]">
             <TapeStrip variant="masking" />
           </div>
 
-          <div className="space-y-[1.3vw] max-[743px]:space-y-[4vw]">
+          <div className="space-y-[1.05vw] max-[743px]:space-y-[4vw]">
             <div>
               <TagChip bg="#754402" ink="#F9D82C">
                 EMAIL
               </TagChip>
               <a
                 href={`mailto:${settings.email}`}
-                className="mt-1.5 block font-heading font-extrabold uppercase text-[1.7vw] max-[1279px]:text-[max(16px,1.7vw)] max-[743px]:text-[5.5vw] text-[#4C2C00] border-b border-dashed border-[#4C2C00]/40 pb-1 no-underline hover:opacity-80"
+                className="mt-1.5 block font-heading font-extrabold uppercase text-[1.6vw] max-[1279px]:text-[max(15px,1.6vw)] max-[743px]:text-[5.5vw] text-[#4C2C00] border-b border-dashed border-[#4C2C00]/40 pb-1 no-underline hover:opacity-80"
               >
                 {settings.email}
               </a>
             </div>
 
+            {settings.phone && (
+              <div>
+                <TagChip bg="#754402" ink="#F9D82C">
+                  PHONE
+                </TagChip>
+                <a
+                  href={`tel:${settings.phone.replace(/\s+/g, "")}`}
+                  className="mt-1.5 block font-heading font-extrabold uppercase text-[1.6vw] max-[1279px]:text-[max(15px,1.6vw)] max-[743px]:text-[5.5vw] text-[#4C2C00] border-b border-dashed border-[#4C2C00]/40 pb-1 no-underline hover:opacity-80"
+                >
+                  {settings.phone}
+                </a>
+              </div>
+            )}
+
             <div>
               <TagChip bg="#754402" ink="#F9D82C">
                 LOCATION
               </TagChip>
-              <p className="mt-1.5 font-heading font-extrabold uppercase text-[1.5vw] max-[1279px]:text-[max(15px,1.5vw)] max-[743px]:text-[4.8vw] text-[#4C2C00] border-b border-dashed border-[#4C2C00]/40 pb-1">
+              <p className="mt-1.5 font-heading font-extrabold uppercase text-[1.45vw] max-[1279px]:text-[max(14px,1.45vw)] max-[743px]:text-[4.8vw] text-[#4C2C00] border-b border-dashed border-[#4C2C00]/40 pb-1">
                 {settings.location}
               </p>
             </div>

@@ -347,11 +347,6 @@ export function SiteFooter({ settings, navigation, projects }: SiteFooterProps) 
             return null;
           })}
         </div>
-
-        {/* Legal Pill */}
-        <p className="font-body font-medium text-[0.9vw] max-[1279px]:text-[max(11px,0.9vw)] max-[743px]:text-[2.7vw] leading-none text-[#B6FE00] bg-[#003500] px-[0.75vw] py-[0.42vw] max-[743px]:px-[2.4vw] max-[743px]:py-[1.3vw] rounded-[0.55vw] max-[743px]:rounded-[1.4vw] whitespace-nowrap absolute bottom-[1.6vw] max-[743px]:bottom-[4vw] left-1/2 -translate-x-1/2 z-[20]">
-          {settings.copyrightText}
-        </p>
       </div>
     </footer>
   );
