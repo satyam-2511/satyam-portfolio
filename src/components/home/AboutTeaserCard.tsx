@@ -6,8 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { AboutPageData, HomepageData } from "@/types/portfolio";
-import { TapeStrip } from "@/components/primitives/TapeStrip";
-import { PortfolioImage } from "@/components/primitives/PortfolioImage";
 import { useTactileAudio } from "@/hooks/useWebAudioTactile";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,30 +18,13 @@ interface AboutTeaserCardProps {
 export function AboutTeaserCard({ data, about }: AboutTeaserCardProps) {
   const { playClick } = useTactileAudio();
   const sectionRef = useRef<HTMLElement>(null);
-  const photoBoxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = sectionRef.current;
-    const imgBox = photoBoxRef.current;
-    if (!el || !imgBox) return;
+    if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        imgBox,
-        { yPercent: -4 },
-        {
-          yPercent: 4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.8,
-          },
-        }
-      );
-
       gsap.from(".js-about-teaser-char", {
         yPercent: 120,
         duration: 0.72,
@@ -70,28 +51,9 @@ export function AboutTeaserCard({ data, about }: AboutTeaserCardProps) {
       className="relative z-[27] w-full bg-[#B6FE00] px-[8.9vw] max-[743px]:px-[5vw] pt-[8vw] max-[743px]:pt-[12vw] pb-[calc(4vw+var(--curve-depth))] max-[743px]:pb-[calc(8vw+var(--curve-depth))] paper-grain"
       aria-label="About Satyam"
     >
-      <div className="relative grid grid-cols-[40.1vw_1fr] max-[743px]:grid-cols-1 gap-[1.16vw] max-[743px]:gap-[3vw] items-center">
-        {/* Left Tilted Squircle Portrait */}
-        <div className="relative aspect-square w-full rounded-[11.5vw] max-[743px]:rounded-[24vw] rotate-[2.97deg] max-[743px]:rotate-0 overflow-hidden shadow-[0.25vw_0.35vw_0_rgba(0,0,0,0.34)] bg-[#C8BAFF]">
-          <div ref={photoBoxRef} className="relative w-full h-[112%] -mt-[6%]">
-            <PortfolioImage
-              image={data.aboutTeaserImage}
-              sizes="(max-width: 743px) 90vw, 42vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Seam Tape Strip Connecting Portrait to Forest Squircle Card */}
-        <div
-          className="pointer-events-none z-20 absolute left-[40.1vw] top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-90 w-[18vw] max-[743px]:rotate-0 max-[743px]:left-1/2 max-[743px]:top-[calc(90vw+1.5vw)] max-[743px]:w-[56vw]"
-          aria-hidden="true"
-        >
-          <TapeStrip variant="kraft" />
-        </div>
-
-        {/* Right Deep Forest Green Squircle Bio Card */}
-        <div className="min-h-[42.2vw] max-[743px]:min-h-[88vw] rounded-[11.5vw] max-[743px]:rounded-[24vw] bg-[#013900] text-[#B6FE00] px-[3.5vw] max-[743px]:px-[7vw] py-[4vw] max-[743px]:py-[10vw] flex flex-col justify-between items-center text-center shadow-[0.25vw_0.45vw_0_rgba(0,0,0,0.22)]">
+      <div className="relative flex justify-center">
+        {/* Centered Deep Forest Green Squircle Bio Card */}
+        <div className="w-full max-w-[920px] min-h-[34vw] max-[743px]:min-h-[82vw] rounded-[9vw] max-[743px]:rounded-[20vw] bg-[#013900] text-[#B6FE00] px-[5vw] max-[743px]:px-[7vw] py-[4.5vw] max-[743px]:py-[10vw] flex flex-col justify-between items-center text-center shadow-[0.25vw_0.45vw_0_rgba(0,0,0,0.22)]">
           <div className="space-y-[1.2vw] max-[743px]:space-y-[3.5vw]">
             <span className="font-heading font-bold uppercase tracking-[0.06em] text-[1.1vw] max-[1279px]:text-[max(12px,1.1vw)] max-[743px]:text-[3.4vw] text-[#B6FE00]/75">
               {latestExp?.period} · {latestExp?.role}

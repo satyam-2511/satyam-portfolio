@@ -1242,7 +1242,7 @@ export const creativeDisciplines: CreativeDiscipline[] = [
     stickSubLabel: "PRODUCT UI/UX",
     topHeadline: "IDEAS INTO",
     bottomHeadline: "REALITY",
-    metaLabel: "2026 · MULTIDISCIPLINARY CREATIVE",
+    metaLabel: "MULTIDISCIPLINARY CREATIVE",
     summary:
       "Multidisciplinary designer and creative developer turning ideas into thoughtful digital experiences through design, technology, motion, and experimentation.",
     capabilities: [
@@ -1287,7 +1287,7 @@ export const creativeDisciplines: CreativeDiscipline[] = [
     stickSubLabel: "FRONTEND DEV",
     topHeadline: "IDEAS INTO",
     bottomHeadline: "REALITY",
-    metaLabel: "2026 · MULTIDISCIPLINARY CREATIVE",
+    metaLabel: "MULTIDISCIPLINARY CREATIVE",
     summary:
       "Multidisciplinary designer and creative developer turning ideas into thoughtful digital experiences through design, technology, motion, and experimentation.",
     capabilities: [
@@ -1330,7 +1330,7 @@ export const creativeDisciplines: CreativeDiscipline[] = [
     stickSubLabel: "STORYTELLING",
     topHeadline: "IDEAS INTO",
     bottomHeadline: "REALITY",
-    metaLabel: "2026 · MULTIDISCIPLINARY CREATIVE",
+    metaLabel: "MULTIDISCIPLINARY CREATIVE",
     summary:
       "Multidisciplinary designer and creative developer turning ideas into thoughtful digital experiences through design, technology, motion, and experimentation.",
     capabilities: [
@@ -1373,7 +1373,7 @@ export const creativeDisciplines: CreativeDiscipline[] = [
     stickSubLabel: "3D STUDIO",
     topHeadline: "IDEAS INTO",
     bottomHeadline: "REALITY",
-    metaLabel: "2026 · MULTIDISCIPLINARY CREATIVE",
+    metaLabel: "MULTIDISCIPLINARY CREATIVE",
     summary:
       "Multidisciplinary designer and creative developer turning ideas into thoughtful digital experiences through design, technology, motion, and experimentation.",
     capabilities: [
@@ -1416,7 +1416,7 @@ export const creativeDisciplines: CreativeDiscipline[] = [
     stickSubLabel: "ANIMATION",
     topHeadline: "IDEAS INTO",
     bottomHeadline: "REALITY",
-    metaLabel: "2026 · MULTIDISCIPLINARY CREATIVE",
+    metaLabel: "MULTIDISCIPLINARY CREATIVE",
     summary:
       "Multidisciplinary designer and creative developer turning ideas into thoughtful digital experiences through design, technology, motion, and experimentation.",
     capabilities: [
