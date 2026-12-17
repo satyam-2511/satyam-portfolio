@@ -42,7 +42,6 @@ export function AboutTeaserCard({ data, about }: AboutTeaserCardProps) {
   }, []);
 
   const topSkills = about.skillGroups.flatMap((g) => g.items).slice(0, 6);
-  const latestExp = about.experience[0];
 
   return (
     <section
@@ -54,18 +53,13 @@ export function AboutTeaserCard({ data, about }: AboutTeaserCardProps) {
       <div className="relative flex justify-center">
         {/* Centered Deep Forest Green Squircle Bio Card */}
         <div className="w-full max-w-[920px] min-h-[34vw] max-[743px]:min-h-[82vw] rounded-[9vw] max-[743px]:rounded-[20vw] bg-[#013900] text-[#B6FE00] px-[5vw] max-[743px]:px-[7vw] py-[4.5vw] max-[743px]:py-[10vw] flex flex-col justify-between items-center text-center shadow-[0.25vw_0.45vw_0_rgba(0,0,0,0.22)]">
-          <div className="space-y-[1.2vw] max-[743px]:space-y-[3.5vw]">
-            <span className="font-heading font-bold uppercase tracking-[0.06em] text-[1.1vw] max-[1279px]:text-[max(12px,1.1vw)] max-[743px]:text-[3.4vw] text-[#B6FE00]/75">
-              {latestExp?.period} · {latestExp?.role}
-            </span>
-            <h2 className="font-heading font-extrabold uppercase text-[7.2vw] max-[743px]:text-[16.5vw] leading-[0.83] tracking-[-0.03em] overflow-hidden">
-              {data.aboutTeaserHeadline.split(" ").map((word, idx) => (
-                <span key={`${word}-${idx}`} className="inline-block overflow-hidden mx-[0.12em]">
-                  <span className="js-about-teaser-char inline-block">{word}</span>
-                </span>
-              ))}
-            </h2>
-          </div>
+          <h2 className="font-heading font-extrabold uppercase text-[7.2vw] max-[743px]:text-[16.5vw] leading-[0.83] tracking-[-0.03em] overflow-hidden">
+            {data.aboutTeaserHeadline.split(" ").map((word, idx) => (
+              <span key={`${word}-${idx}`} className="inline-block overflow-hidden mx-[0.12em]">
+                <span className="js-about-teaser-char inline-block">{word}</span>
+              </span>
+            ))}
+          </h2>
 
           <p className="font-body font-semibold text-[1.15vw] max-[1279px]:text-[max(14px,1.15vw)] max-[743px]:text-[3.9vw] leading-[1.42] max-w-[34ch] text-[#FDFBE8]/90 my-[1.8vw] max-[743px]:my-[5vw]">
             {data.aboutTeaserCopy}
