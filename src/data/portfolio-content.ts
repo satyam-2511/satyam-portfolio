@@ -168,43 +168,43 @@ export const projects: ProjectItem[] = [
     tags: ["USER RESEARCH", "MOBILE UI", "PROTOTYPING"],
     livePreviewUrl: "https://pawpal-neon.vercel.app/",
     thumbnail: {
-      url: "/images/pawpal-ui-showcase.jpg",
-      alt: "PawPal app screens showcase showing My Pets, Milo's Activity, Profile, and Settings",
-      width: 1024,
-      height: 576,
+      url: "/images/pawpal-hero.png",
+      alt: "PawPal — A Smarter Way to Care for Your Pets mobile app suite",
     },
     coverImage: {
-      url: "/images/pawpal-ui-showcase.jpg",
+      url: "/images/pawpal-hero.png",
       alt: "PawPal — A Smarter Way to Care for Your Pets mobile app suite",
-      width: 1024,
-      height: 576,
     },
     showcaseImages: [
       {
-        url: "/images/pawpal-ui-showcase.jpg",
+        url: "/images/pawpal-hero.png",
         alt: "PawPal pet care mobile UI screens including Health Records, Activity Tracking, and Daily Care",
-        width: 1024,
-        height: 576,
       },
       {
-        url: "/images/process-research.jpg",
-        alt: "PawPal pet care user journey mapping and sticky notes",
+        url: "/images/pawpal-home.png",
+        alt: "PawPal Milo home dashboard with vitals, health, and quick care log",
       },
     ],
     imageGallery: [
       {
-        url: "/images/pawpal-ui-showcase.jpg",
+        url: "/images/pawpal-hero.png",
         alt: "PawPal full iOS UI suite across pet profiles, activity logs, and settings",
-        width: 1024,
-        height: 576,
       },
       {
-        url: "/images/process-research.jpg",
-        alt: "Pet care household coordination user journey",
+        url: "/images/pawpal-home.png",
+        alt: "PawPal Milo home dashboard with vitals and quick care log",
       },
       {
-        url: "/images/process-prototype.jpg",
-        alt: "Handheld mobile prototype usability session",
+        url: "/images/pawpal-activity.png",
+        alt: "PawPal Milo's Activity Hub and Health & Care Status screens",
+      },
+      {
+        url: "/images/pawpal-walk.png",
+        alt: "PawPal Live Walk GPS tracking and My Pets furry family screens",
+      },
+      {
+        url: "/images/pawpal-account.png",
+        alt: "PawPal Account & Profile and Settings & Privacy screens",
       },
     ],
     caseStudyBlocks: [
@@ -217,8 +217,8 @@ export const projects: ProjectItem[] = [
         tapeWord: "NOT",
         noteText: "interviews showed sticky notes on fridges beat apps.",
         sidePhoto: {
-          url: "/images/process-research.jpg",
-          alt: "PawPal sticky note workflow synthesis",
+          url: "/images/pawpal-home.png",
+          alt: "PawPal Milo home dashboard showing vitals, vaccines, and quick care log",
         },
         bodyParagraphs: [
           "Most pet care apps behave like rigid spreadsheets built for a single owner. In real households, feeding schedules, evening walks, and medication doses shift constantly between partners, roommates, and sitters.",
@@ -233,35 +233,33 @@ export const projects: ProjectItem[] = [
         cards: [
           {
             title: "Daily Care Timeline",
-            subtitle: "Shared feeding & walk status",
+            subtitle: "Vitals, vaccines & quick care log",
             chipLabel: "FLOW 01",
             image: {
-              url: "/images/pawpal-ui-showcase.jpg",
-              alt: "PawPal mobile UI cards for Milo, Daily Care, and Activity Tracking",
-              width: 1024,
-              height: 576,
+              url: "/images/pawpal-home.png",
+              alt: "PawPal Milo home dashboard with vitals and quick care log",
             },
             tags: ["iOS UI", "Micro-interactions", "Card System"],
           },
           {
-            title: "Household Handoff",
-            subtitle: "Zero-login sitter pass",
+            title: "Live Walk & Family",
+            subtitle: "GPS walk tracking & pet switcher",
             chipLabel: "FLOW 02",
             image: {
-              url: "/images/process-research.jpg",
-              alt: "Household handoff flow sketch",
+              url: "/images/pawpal-walk.png",
+              alt: "PawPal Live Walk GPS map and My Pets furry family screens",
             },
-            tags: ["Information Architecture", "Journey Map"],
+            tags: ["Live Tracking", "Multi-Pet UX"],
           },
           {
-            title: "Prototype Testing",
-            subtitle: "Morning routine validation",
+            title: "Activity & Health Hub",
+            subtitle: "Daily target, timeline & med alerts",
             chipLabel: "FLOW 03",
             image: {
-              url: "/images/process-prototype.jpg",
-              alt: "Mobile prototype ergonomics validation",
+              url: "/images/pawpal-activity.png",
+              alt: "PawPal Milo's Activity Hub and Health & Care Status screens",
             },
-            tags: ["Usability Study", "Ergonomics"],
+            tags: ["Health Records", "Care Timeline"],
           },
         ],
       },
@@ -382,18 +380,24 @@ export const projects: ProjectItem[] = [
         noteText: "tested during actual morning dog walks.",
         images: [
           {
-            url: "/images/pawpal-ui-showcase.jpg",
+            url: "/images/pawpal-hero.png",
             alt: "PawPal — A Smarter Way to Care for Your Pets mobile showcase",
-            width: 1024,
-            height: 576,
           },
           {
-            url: "/images/process-research.jpg",
-            alt: "PawPal UX architecture mapping",
+            url: "/images/pawpal-home.png",
+            alt: "PawPal Milo home dashboard with vitals and quick care log",
           },
           {
-            url: "/images/process-prototype.jpg",
-            alt: "PawPal ergonomic testing rig",
+            url: "/images/pawpal-activity.png",
+            alt: "PawPal Milo's Activity Hub and Health & Care Status screens",
+          },
+          {
+            url: "/images/pawpal-walk.png",
+            alt: "PawPal Live Walk GPS tracking and My Pets furry family screens",
+          },
+          {
+            url: "/images/pawpal-account.png",
+            alt: "PawPal Account & Profile and Settings & Privacy screens",
           },
         ],
       },
