@@ -402,6 +402,34 @@ export const projects: ProjectItem[] = [
           },
         ],
       },
+      {
+        _type: "impactMetricsBlock",
+        _key: "pawpal-impact",
+        eyebrow: "PROJECT IMPACT & METRICS",
+        categoryLabel: "Pet Care Management Application",
+        heading: "PROJECTED IMPACT & DESIGN TARGETS",
+        supportingLabel:
+          "Simplifying everyday pet care through a more organised digital experience.",
+        disclaimer:
+          "Illustrative design targets & projected UX objectives — not measured production outcomes.",
+        metrics: [
+          {
+            value: 40,
+            suffix: "%",
+            description: "Less time spent managing pet records.",
+          },
+          {
+            value: 60,
+            suffix: "%",
+            description: "Faster appointment scheduling.",
+          },
+          {
+            value: 90,
+            suffix: "%",
+            description: "Core task completion rate.",
+          },
+        ],
+      },
     ],
     featured: true,
     displayOrder: 1,
@@ -679,6 +707,34 @@ export const projects: ProjectItem[] = [
           },
         ],
       },
+      {
+        _type: "impactMetricsBlock",
+        _key: "scoop-impact",
+        eyebrow: "PROJECT IMPACT & METRICS",
+        categoryLabel: "Brand Identity & Digital Experience",
+        heading: "PROJECTED IMPACT & DESIGN TARGETS",
+        supportingLabel:
+          "Creating a cohesive digital identity through consistent visual communication.",
+        disclaimer:
+          "Illustrative design targets & projected UX objectives — not measured production outcomes.",
+        metrics: [
+          {
+            value: 95,
+            suffix: "%",
+            description: "Brand consistency across digital touchpoints.",
+          },
+          {
+            value: 85,
+            suffix: "%",
+            description: "Brand message comprehension.",
+          },
+          {
+            value: 25,
+            suffix: "%",
+            description: "Improved engagement with key website sections.",
+          },
+        ],
+      },
     ],
     featured: true,
     displayOrder: 2,
@@ -936,6 +992,37 @@ export const projects: ProjectItem[] = [
           {
             url: "/images/kaden-4.png",
             alt: "Kaden Residences location telemetry and architectural footer",
+          },
+        ],
+      },
+      {
+        _type: "impactMetricsBlock",
+        _key: "kaden-impact",
+        eyebrow: "PROJECT IMPACT & METRICS",
+        categoryLabel: "Website Design & Conversion Optimisation",
+        heading: "PROJECTED IMPACT & DESIGN TARGETS",
+        supportingLabel:
+          "Reducing user friction and creating a more effective conversion journey.",
+        disclaimer:
+          "Illustrative design targets & projected UX objectives — not measured production outcomes.",
+        metrics: [
+          {
+            prefix: "+",
+            value: 20,
+            suffix: "%",
+            description: "Projected conversion rate improvement.",
+          },
+          {
+            prefix: "+",
+            value: 30,
+            suffix: "%",
+            description: "Projected CTA click-through improvement.",
+          },
+          {
+            prefix: "-",
+            value: 25,
+            suffix: "%",
+            description: "Projected bounce rate reduction.",
           },
         ],
       },

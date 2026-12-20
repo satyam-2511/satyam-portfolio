@@ -12,6 +12,7 @@ import { ProjectDisc } from "@/components/primitives/ProjectDisc";
 import { HandNote } from "@/components/primitives/HandNote";
 import { TapeStrip } from "@/components/primitives/TapeStrip";
 import { PortfolioImage } from "@/components/primitives/PortfolioImage";
+import { ImpactMetricsBlockView } from "@/components/work/ImpactMetricsBlockView";
 import { useTactileAudio } from "@/hooks/useWebAudioTactile";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -107,6 +108,8 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           },
         });
       }
+
+      ScrollTrigger.refresh();
     }, rootRef);
 
     return () => ctx.revert();
@@ -308,8 +311,10 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
         const prevIsDark =
           prevBlock?._type === "storySplitBlock" ||
           prevBlock?._type === "screensFanBlock" ||
+          prevBlock?._type === "impactMetricsBlock" ||
           (prevBlock?._type === "editorialTextBlock" &&
             (prevBlock.variant === "forest" || prevBlock.variant === "moment"));
+        const hasNextBlock = idx < project.caseStudyBlocks.length - 1;
 
         return (
           <section
@@ -321,8 +326,12 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             <div
               className={`${
                 prevIsDark
-                  ? "pt-[calc(7vw+var(--curve-depth))] pb-[7vw] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[12vw]"
-                  : "py-[7vw] max-[743px]:py-[12vw]"
+                  ? hasNextBlock
+                    ? "pt-[calc(7vw+var(--curve-depth))] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))]"
+                    : "pt-[calc(7vw+var(--curve-depth))] pb-[7vw] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[12vw]"
+                  : hasNextBlock
+                    ? "pt-[7vw] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[12vw] max-[743px]:pb-[calc(12vw+var(--curve-depth))]"
+                    : "py-[7vw] max-[743px]:py-[12vw]"
               }`}
             >
               <div className="js-reel-track flex max-[743px]:flex-col items-center gap-[2vw] max-[743px]:gap-[7vw] px-[3vw] max-[743px]:px-[5vw] md:w-max">
@@ -631,8 +640,24 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           </section>
         );
       }
+      case "impactMetricsBlock":
+        return (
+          <ImpactMetricsBlockView
+            key={block._key || idx}
+            block={block}
+            theme={theme}
+          />
+        );
     }
   };
+
+  const lastBlock = project.caseStudyBlocks[project.caseStudyBlocks.length - 1];
+  const lastIsDark =
+    lastBlock?._type === "impactMetricsBlock" ||
+    lastBlock?._type === "storySplitBlock" ||
+    lastBlock?._type === "screensFanBlock" ||
+    (lastBlock?._type === "editorialTextBlock" &&
+      (lastBlock.variant === "forest" || lastBlock.variant === "moment"));
 
   return (
     <div ref={rootRef} className="w-full overflow-x-clip">
@@ -724,7 +749,13 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       {project.caseStudyBlocks.map((block, idx) => renderBlock(block, idx))}
 
       {/* Next Project Rounded Bottom Portal (Sweet Tape .next-up) */}
-      <section className="bg-[#B6FE00] px-[1.2vw] pt-[3vw] pb-[calc(5vw+var(--curve-depth))]">
+      <section
+        className={`relative bg-[#B6FE00] px-[1.2vw] pb-[calc(5vw+var(--curve-depth))] ${
+          lastIsDark
+            ? "-mt-[var(--curve-depth)] pt-[calc(3vw+var(--curve-depth))] section-bite paper-grain"
+            : "pt-[3vw]"
+        }`}
+      >
         <Link
           href={`/work/${nextProject.slug}`}
           onClick={() => playClick(540)}

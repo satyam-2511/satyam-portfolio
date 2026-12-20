@@ -148,12 +148,31 @@ export interface EditorialTextBlock {
   chapters?: EditorialChapter[];
 }
 
+export interface ImpactMetricItem {
+  prefix?: string;
+  value: number;
+  suffix?: string;
+  description: string;
+}
+
+export interface ImpactMetricsBlock {
+  _type: "impactMetricsBlock";
+  _key: string;
+  eyebrow?: string;
+  categoryLabel: string;
+  heading: string;
+  supportingLabel: string;
+  disclaimer: string;
+  metrics: ImpactMetricItem[];
+}
+
 export type CaseStudyBlock =
   | StorySplitBlock
   | ScreensFanBlock
   | InsightStackBlock
   | GalleryReelBlock
-  | EditorialTextBlock;
+  | EditorialTextBlock
+  | ImpactMetricsBlock;
 
 export interface ProjectItem {
   _id: string;
