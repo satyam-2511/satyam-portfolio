@@ -265,38 +265,6 @@ export const projects: ProjectItem[] = [
         ],
       },
       {
-        _type: "insightStackBlock",
-        _key: "pawpal-insights",
-        leftWord: "CORE",
-        rightWord: "PRINCIPLES",
-        items: [
-          {
-            title: "VISIBLE HANDOFFS",
-            description:
-              "Replaced silent push alerts with a persistent household status pill so nobody wonders who fed the dog.",
-            iconKey: "check",
-          },
-          {
-            title: "TWO-TAP LOGGING",
-            description:
-              "Every recurring task completes directly from the lock-screen widget or main timeline without opening nested forms.",
-            iconKey: "zap",
-          },
-          {
-            title: "GENTLE TONE",
-            description:
-              "Warm, plainspoken copy and soft visual rhythm replace clinical red badges when a schedule shifts.",
-            iconKey: "heart",
-          },
-          {
-            title: "VET READY SNAPSHOT",
-            description:
-              "Distills symptom logs and vaccinations into a single scannable view tailored for rushed clinic visits.",
-            iconKey: "layers",
-          },
-        ],
-      },
-      {
         _type: "editorialTextBlock",
         _key: "pawpal-01",
         variant: "paper",
