@@ -113,6 +113,8 @@ export interface InsightStackBlock {
 export interface GalleryReelBlock {
   _type: "galleryReelBlock";
   _key: string;
+  variant?: "light" | "dark";
+  hideHeader?: boolean;
   claimLines: string[];
   badgeTitle: string;
   badgeSubtitle: string;
@@ -166,13 +168,77 @@ export interface ImpactMetricsBlock {
   metrics: ImpactMetricItem[];
 }
 
+export interface BrandSwatch {
+  name: string;
+  hex: string;
+  role: string;
+  inkColor: string;
+}
+
+export interface BrandTypeSpecimen {
+  role: string;
+  fontName: string;
+  sample: string;
+  description: string;
+}
+
+export interface BrandIdentitySystemBlock {
+  _type: "brandIdentitySystemBlock";
+  _key: string;
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  paletteHeading: string;
+  paletteDescription: string;
+  swatches: BrandSwatch[];
+  paletteBoardImage: ImageAsset;
+  typographyHeading: string;
+  typographyDescription: string;
+  typeSpecimens: BrandTypeSpecimen[];
+  typographyBoardImage: ImageAsset;
+  logoMascotHeading: string;
+  logoMascotBody: string;
+  graphicLanguageHeading: string;
+  graphicLanguageBody: string;
+  graphicElements: string[];
+}
+
+export interface BrandChapterItem {
+  code: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  highlights?: string[];
+  image?: ImageAsset;
+  callout?: string;
+}
+
+export interface BrandShowcaseChapterBlock {
+  _type: "brandShowcaseChapterBlock";
+  _key: string;
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  variant?: "light" | "dark";
+  chapters: BrandChapterItem[];
+  closingBanner?: {
+    eyebrow: string;
+    headline: string;
+    summary: string;
+    statement: string;
+    heroImage: ImageAsset;
+  };
+}
+
 export type CaseStudyBlock =
   | StorySplitBlock
   | ScreensFanBlock
   | InsightStackBlock
   | GalleryReelBlock
   | EditorialTextBlock
-  | ImpactMetricsBlock;
+  | ImpactMetricsBlock
+  | BrandIdentitySystemBlock
+  | BrandShowcaseChapterBlock;
 
 export interface ProjectItem {
   _id: string;

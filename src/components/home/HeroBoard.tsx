@@ -157,21 +157,21 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#034102] overflow-x-clip paper-grain"
+      className="relative w-full bg-[var(--color-dark)] overflow-x-clip paper-grain"
       aria-label="Hero and Design Philosophy"
     >
-      {/* Top Chartreuse Curved Sheet */}
-      <div className="js-hero-top relative z-10 w-full h-[52.08vw] max-[743px]:h-[146vw] bg-[#B6FE00] arc-cut paper-grain">
+      {/* Top Warm Off-White Curved Sheet */}
+      <div className="js-hero-top relative z-10 w-full h-[52.08vw] max-[743px]:h-[146vw] bg-[var(--color-bg-main)] arc-cut paper-grain">
         <div className="relative z-10 flex flex-col items-center pt-[5.2vw] max-[743px]:pt-[44vw]">
           {/* Kicker flanking centered emblem */}
           <div className="js-hero-kicker flex items-center justify-center gap-[9vw] max-[743px]:gap-[6vw] relative">
-            <p className="font-heading font-extrabold uppercase text-[#013900] text-[2.347vw] max-[1279px]:text-[max(14px,2.347vw)] max-[743px]:text-[5.5vw] leading-[0.8] tracking-[-0.04em]">
+            <p className="font-heading font-extrabold uppercase text-[var(--color-dark)] text-[2.347vw] max-[1279px]:text-[max(14px,2.347vw)] max-[743px]:text-[5.5vw] leading-[0.8] tracking-[-0.04em]">
               {data.heroKickerLeft}
             </p>
             <div className="w-[12.7vw] max-[743px]:w-[30vw] -my-[2.2vw] shrink-0">
               <BrandBadge variant="dark-on-lime" brandName={settings.brandName} />
             </div>
-            <p className="font-heading font-extrabold uppercase text-[#013900] text-[2.347vw] max-[1279px]:text-[max(14px,2.347vw)] max-[743px]:text-[5.5vw] leading-[0.8] tracking-[-0.04em]">
+            <p className="font-heading font-extrabold uppercase text-[var(--color-dark)] text-[2.347vw] max-[1279px]:text-[max(14px,2.347vw)] max-[743px]:text-[5.5vw] leading-[0.8] tracking-[-0.04em]">
               {data.heroKickerRight}
             </p>
           </div>
@@ -185,20 +185,48 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
               arcTilt="6.5deg"
               lineGap="0.04em"
               animateChars
-              className="text-[19vw] max-[743px]:text-[21.5vw] leading-[0.8] text-[#013900] text-center"
+              className="text-[19vw] max-[743px]:text-[21.5vw] leading-[0.8] text-[var(--color-dark)] text-center"
             />
           </div>
         </div>
       </div>
 
-      {/* Centerpiece Kinetic Roll + Unrolling Translucent Strip */}
+      {/* Centerpiece Kinetic Roll + Frosted Glass Strip Between Outer & Inner Circles */}
       <div
         className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[37.6vw] max-[743px]:top-[108vw] z-20 flex flex-col items-center"
         aria-hidden="true"
       >
-        <div className="js-hero-reel w-[25vw] max-[743px]:w-[54vw] aspect-square rounded-full bg-[#D9D500] border-[1.8vw] max-[743px]:border-[4vw] border-[#C5C800] shadow-[0_14px_32px_rgba(0,0,0,0.28)] flex items-center justify-center relative">
-          <div className="w-[74%] h-[74%] rounded-full bg-[#EAE86E] flex flex-col items-center justify-center text-[#013900] p-4 border border-[#013900]/15">
-            <span className="w-[38%] h-[14%] rounded-full bg-[#034102] mb-2" />
+        <div className="relative w-[25vw] max-[743px]:w-[54vw] aspect-square">
+          {/* Layer 1 (Back): Outer Chartreuse Roll Circle */}
+          <div className="js-hero-reel absolute inset-0 z-10 rounded-full bg-[var(--color-accent)] border-[1.8vw] max-[743px]:border-[4vw] border-[#A3C467] shadow-[0_14px_32px_rgba(23,59,42,0.22)]" />
+
+          {/* Layer 2 (Middle): Frosted Glass Tape Emerging Between Outer & Inner Circles */}
+          <div
+            ref={ribbonRef}
+            className="origin-top absolute top-[55%] left-1/2 -translate-x-1/2 z-20 w-[9.5vw] max-[743px]:w-[22vw] h-[48vw] max-[743px]:h-[68vw] overflow-hidden backdrop-blur-[14px] backdrop-saturate-150"
+            style={{
+              WebkitBackdropFilter: "blur(14px) saturate(150%)",
+              background:
+                "linear-gradient(155deg, rgba(255,255,255,0.34) 0%, rgba(235,244,218,0.16) 48%, rgba(255,255,255,0.24) 100%)",
+              boxShadow:
+                "inset 1px 0 0 rgba(255,255,255,0.55), inset -1px 0 0 rgba(255,255,255,0.25), 0 14px 28px rgba(0,0,0,0.24)",
+              clipPath:
+                "polygon(0 0, 100% 0, 100% 96%, 88% 99%, 75% 95%, 60% 100%, 42% 96%, 26% 100%, 10% 96%, 0 99%)",
+            }}
+          >
+            {/* Subtle Diagonal Glass Sheen Reflection */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(112deg, transparent 18%, rgba(255,255,255,0.34) 34%, rgba(255,255,255,0.08) 46%, transparent 62%)",
+              }}
+            />
+          </div>
+
+          {/* Layer 3 (Front): Inner Off-White Core Circle */}
+          <div className="js-hero-reel absolute inset-[13%] z-30 rounded-full bg-[var(--color-bg-main)] flex flex-col items-center justify-center text-[var(--color-dark)] p-4 border border-[var(--color-border)] shadow-[0_6px_18px_rgba(23,59,42,0.14)]">
+            <span className="w-[38%] h-[14%] rounded-full bg-[var(--color-dark)] mb-2" />
             <span className="font-heading font-extrabold uppercase text-[3.4vw] max-[743px]:text-[8vw] leading-[0.82] tracking-[-0.03em] text-center">
               UI / UX
               <br />
@@ -209,20 +237,6 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
             </span>
           </div>
         </div>
-
-        {/* Unrolling Clear/Masking Strip extending down onto dark green board */}
-        <div
-          ref={ribbonRef}
-          className="origin-top -mt-[3vw] w-[9.5vw] max-[743px]:w-[22vw] h-[44vw] max-[743px]:h-[62vw] rounded-b-[0.4vw]"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(235,244,218,0.22) 70%, rgba(215,232,190,0.12) 100%)",
-            boxShadow:
-              "inset 0 0 0 1px rgba(255,255,255,0.28), 4px 10px 22px rgba(0,0,0,0.2)",
-            clipPath:
-              "polygon(0 0, 100% 0, 100% 96%, 88% 99%, 75% 95%, 60% 100%, 42% 96%, 26% 100%, 10% 96%, 0 99%)",
-          }}
-        />
       </div>
 
       {/* Lower Deep Forest Green Tactile Philosophy Workspace */}
@@ -232,7 +246,7 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
           <div className="w-[11vw] max-[743px]:w-[26vw] mx-auto -mb-[1.8vw] relative z-20">
             <TapeStrip variant="masking" />
           </div>
-          <div className="bg-[#F9D82C] text-[#5B3602] p-[2.6vw] max-[743px]:p-[7vw] shadow-[0.7vw_1.2vw_0_rgba(0,0,0,0.28)] relative">
+          <div className="bg-[var(--color-sticky-warm)] text-[var(--color-sticky-ink)] p-[2.6vw] max-[743px]:p-[7vw] shadow-[0.7vw_1.2vw_0_rgba(0,0,0,0.25)] relative">
             <h3 className="font-heading font-extrabold uppercase text-[3vw] max-[743px]:text-[8.5vw] leading-none tracking-[-0.02em] mb-[1.4vw] max-[743px]:mb-[4vw]">
               {data.stickyNoteTitle}
             </h3>
@@ -240,10 +254,10 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
               {data.stickyNoteItems.map((item) => (
                 <li
                   key={item}
-                  className="font-note text-[1.45vw] max-[1279px]:text-[max(13px,1.45vw)] max-[743px]:text-[4.4vw] leading-[1.3] pb-[0.55vw] border-b border-dotted border-[#5B3602]/45 flex items-center gap-[0.8vw]"
+                  className="font-note text-[1.45vw] max-[1279px]:text-[max(13px,1.45vw)] max-[743px]:text-[4.4vw] leading-[1.3] pb-[0.55vw] border-b border-dotted border-[var(--color-sticky-ink)]/40 flex items-center gap-[0.8vw]"
                 >
                   <span
-                    className="w-[0.9vw] h-[0.9vw] max-[743px]:w-[3vw] max-[743px]:h-[3vw] rounded-full border-[1.8px] border-[#5B3602] shrink-0"
+                    className="w-[0.9vw] h-[0.9vw] max-[743px]:w-[3vw] max-[743px]:h-[3vw] rounded-full border-[1.8px] border-[var(--color-sticky-ink)] shrink-0"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -283,7 +297,7 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
         {/* Bottom Left: Taped Editorial Artwork Print + Handwritten Annotation */}
         <div className="js-hero-print relative md:absolute md:bottom-[20vw] md:left-0 w-[44vw] max-[743px]:w-[82vw] max-[743px]:mt-[16vw] z-20">
           <div className="mb-[2.4vw] pl-[2vw]">
-            <HandNote text={data.heroArtworkCaption} inkColor="#B6FE00" />
+            <HandNote text={data.heroArtworkCaption} inkColor="var(--color-accent)" />
           </div>
           <div className="relative aspect-[4/3] w-full rotate-[-6deg] -ml-[3vw] shadow-[0.8vw_1.2vw_0_rgba(0,0,0,0.34)]">
             <div className="w-[17vw] max-[743px]:w-[34vw] absolute -top-[2.8vw] left-[52%] -translate-x-1/2 rotate-[18deg] z-20">
@@ -312,17 +326,17 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
         </div>
       </div>
 
-      {/* Straight Full-Width Neon Lime Horizontal Marquee Banner */}
-      <div className="relative z-30 w-full h-[11.5vw] max-[743px]:h-[22vw] -mt-[11.5vw] max-[743px]:-mt-[22vw] bg-[#B6FE00] flex items-center overflow-hidden pointer-events-none select-none">
+      {/* Straight Full-Width Muted Lime Horizontal Marquee Banner */}
+      <div className="relative z-30 w-full h-[11.5vw] max-[743px]:h-[22vw] -mt-[11.5vw] max-[743px]:-mt-[22vw] bg-[var(--color-accent)] flex items-center overflow-hidden pointer-events-none select-none">
         <div
           ref={tickerTrackRef}
           className="flex w-max items-center whitespace-nowrap will-change-transform"
           aria-hidden="true"
         >
-          <span className="font-heading font-extrabold uppercase text-[#013900] text-[8.6vw] max-[743px]:text-[15.5vw] leading-none tracking-[0.02em] whitespace-pre pr-[0.22em]">
+          <span className="font-heading font-extrabold uppercase text-[var(--color-dark)] text-[8.6vw] max-[743px]:text-[15.5vw] leading-none tracking-[0.02em] whitespace-pre pr-[0.22em]">
             {repeatedTicker}
           </span>
-          <span className="font-heading font-extrabold uppercase text-[#013900] text-[8.6vw] max-[743px]:text-[15.5vw] leading-none tracking-[0.02em] whitespace-pre pr-[0.22em]">
+          <span className="font-heading font-extrabold uppercase text-[var(--color-dark)] text-[8.6vw] max-[743px]:text-[15.5vw] leading-none tracking-[0.02em] whitespace-pre pr-[0.22em]">
             {repeatedTicker}
           </span>
         </div>

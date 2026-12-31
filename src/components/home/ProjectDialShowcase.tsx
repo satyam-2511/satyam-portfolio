@@ -27,8 +27,8 @@ export function ProjectDialShowcase({
     overlayBg: string;
     wipeKey: number;
   }>({
-    baseBg: disciplines[0]?.theme.bg || "#FA8005",
-    overlayBg: disciplines[0]?.theme.bg || "#FA8005",
+    baseBg: disciplines[0]?.theme.bg || "#E9EBDD",
+    overlayBg: disciplines[0]?.theme.bg || "#E9EBDD",
     wipeKey: 0,
   });
 
@@ -132,14 +132,22 @@ export function ProjectDialShowcase({
     });
   }, [activeIndex, items.length]);
 
-  const isLightGround =
-    theme.bg.toLowerCase() === "#b6fe00" || theme.bg.toLowerCase() === "#f7d000";
-  const readableInk = isLightGround ? "#013900" : "#FDFBE8";
+  const lightGrounds = new Set([
+    "#f5f4eb",
+    "#e9ebdd",
+    "#b7d77a",
+    "#ded7c5",
+    "#c7d6cc",
+    "#b6fe00",
+    "#f7d000",
+  ]);
+  const isLightGround = lightGrounds.has(theme.bg.toLowerCase());
+  const readableInk = isLightGround ? "var(--color-dark)" : "var(--color-bg-main)";
 
   return (
     <section
       ref={stageRef}
-      className="relative z-20 w-full min-h-[min(100svh,76vw)] max-[743px]:min-h-[172vw] pb-[15vw] max-[743px]:pb-[22vw] pt-[6.8vw] max-[743px]:pt-[12vw] overflow-clip arc-cut paper-grain"
+      className="relative z-20 w-full min-h-[min(100svh,76vw)] max-[743px]:min-h-[172vw] pb-[15vw] max-[743px]:pb-[22vw] pt-[6.8vw] max-[743px]:pt-[12vw] overflow-clip paper-grain"
       style={{ backgroundColor: bgState.baseBg }}
       aria-label="What I Do Creative Practice Showcase"
     >
@@ -226,7 +234,7 @@ export function ProjectDialShowcase({
                 type="button"
                 aria-label="Previous discipline"
                 onClick={() => selectDiscipline(activeIndex - 1)}
-                className="hidden max-[743px]:grid place-items-center w-[10vw] h-[10vw] rounded-full bg-white text-[#013900] shadow-[0.6vw_0.9vw_0_rgba(0,0,0,0.3)] shrink-0 active:translate-y-0.5"
+                className="hidden max-[743px]:grid place-items-center w-[10vw] h-[10vw] rounded-full bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] shadow-[0.6vw_0.9vw_0_rgba(23,59,42,0.2)] shrink-0 active:translate-y-0.5"
               >
                 <ChevronLeft className="w-5 h-5 stroke-[2.8]" />
               </button>
@@ -242,7 +250,7 @@ export function ProjectDialShowcase({
                 type="button"
                 aria-label="Next discipline"
                 onClick={() => selectDiscipline(activeIndex + 1)}
-                className="hidden max-[743px]:grid place-items-center w-[10vw] h-[10vw] rounded-full bg-white text-[#013900] shadow-[0.6vw_0.9vw_0_rgba(0,0,0,0.3)] shrink-0 active:translate-y-0.5"
+                className="hidden max-[743px]:grid place-items-center w-[10vw] h-[10vw] rounded-full bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] shadow-[0.6vw_0.9vw_0_rgba(23,59,42,0.2)] shrink-0 active:translate-y-0.5"
               >
                 <ChevronRight className="w-5 h-5 stroke-[2.8]" />
               </button>
@@ -254,7 +262,7 @@ export function ProjectDialShowcase({
               {active.capabilities.map((cap) => (
                 <li
                   key={cap}
-                  className="rounded-full bg-[#FDFBE8] text-[#013900] px-[1vw] py-[0.38vw] max-[743px]:px-[3.2vw] max-[743px]:py-[1.3vw] font-body font-bold text-[0.95vw] max-[1279px]:text-[max(12px,0.95vw)] max-[743px]:text-[3.3vw] leading-none shadow-[0.22vw_0.34vw_0_rgba(0,0,0,0.22)]"
+                  className="rounded-full bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] px-[1vw] py-[0.38vw] max-[743px]:px-[3.2vw] max-[743px]:py-[1.3vw] font-body font-bold text-[0.95vw] max-[1279px]:text-[max(12px,0.95vw)] max-[743px]:text-[3.3vw] leading-none shadow-[0.22vw_0.34vw_0_rgba(23,59,42,0.16)]"
                 >
                   {cap}
                 </li>
@@ -331,7 +339,9 @@ export function ProjectDialShowcase({
 
           <div
             ref={wheelRef}
-            className="w-[var(--orbit-d)] h-[var(--orbit-d)] rounded-full border-2 border-dashed border-white/60 relative mx-auto my-[3.5vw]"
+            className={`w-[var(--orbit-d)] h-[var(--orbit-d)] rounded-full border-2 border-dashed relative mx-auto my-[3.5vw] ${
+              isLightGround ? "border-[var(--color-dark)]/30" : "border-white/50"
+            }`}
           >
             {items.map((disc, idx) => {
               const angleRad = (idx / items.length) * Math.PI * 2;

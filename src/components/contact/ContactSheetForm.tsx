@@ -74,14 +74,14 @@ export function ContactSheetForm({
       id="contact"
       className={
         seamless
-          ? "relative z-[28] w-full text-[#013900] pt-[4vw] max-[743px]:pt-[8vw] pb-[calc(8vw+var(--curve-depth))] max-[743px]:pb-[calc(14vw+var(--curve-depth))]"
-          : "relative w-full min-h-[100svh] bg-[#B6FE00] text-[#013900] pt-[calc(var(--masthead)+3vw)] max-[743px]:pt-[28vw] pb-[calc(8vw+var(--curve-depth))] px-[3vw] max-[743px]:px-[5vw] paper-grain overflow-x-clip"
+          ? "relative z-[28] w-full text-[var(--color-dark)] pt-[4vw] max-[743px]:pt-[8vw] pb-[calc(8vw+var(--curve-depth))] max-[743px]:pb-[calc(14vw+var(--curve-depth))]"
+          : "relative w-full min-h-[100svh] bg-[var(--color-bg-secondary)] text-[var(--color-dark)] pt-[calc(var(--masthead)+3vw)] max-[743px]:pt-[28vw] pb-[calc(8vw+var(--curve-depth))] px-[3vw] max-[743px]:px-[5vw] paper-grain overflow-x-clip"
       }
       aria-label="Contact Satyam"
     >
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center text-center">
-        <TagChip bg="#013900" ink="#B6FE00" tiltDeg={-1.8}>
+        <TagChip bg="var(--color-dark)" ink="var(--color-accent)" tiltDeg={-1.8}>
           GET IN TOUCH
         </TagChip>
 
@@ -92,27 +92,27 @@ export function ContactSheetForm({
             arcDrop="1.4vw"
             arcTilt="6deg"
             lineGap="0.04em"
-            className="text-[12vw] max-[743px]:text-[16.5vw] leading-[0.82] text-[#013900]"
+            className="text-[12vw] max-[743px]:text-[16.5vw] leading-[0.82] text-[var(--color-dark)]"
           />
         </div>
       </div>
 
-      {/* Perforated Cream Notebook Sheet + Tilted Yellow Sticky Note */}
+      {/* Perforated Warm Off-White Sheet + Tilted Sticky Note */}
       <div className="relative z-20 max-w-[1100px] mx-auto mt-[3.5vw] max-[743px]:mt-[10vw]">
-        {/* Tilted Yellow Sticky Note pinned top-right */}
-        <div className="md:absolute md:-top-[7.8vw] md:-right-[4vw] w-[26vw] max-[743px]:w-full max-[743px]:mb-[7vw] bg-[#F9D82C] text-[#5B3602] p-[2vw] max-[743px]:p-[6vw] rotate-[-4deg] max-[743px]:rotate-[-1.5deg] shadow-[0.5vw_0.8vw_0_rgba(0,0,0,0.22)] z-30">
+        {/* Tilted Sticky Note pinned top-right */}
+        <div className="md:absolute md:-top-[7.8vw] md:-right-[4vw] w-[26vw] max-[743px]:w-full max-[743px]:mb-[7vw] bg-[var(--color-sticky-warm)] text-[var(--color-sticky-ink)] border border-[var(--color-border)] p-[2vw] max-[743px]:p-[6vw] rotate-[-4deg] max-[743px]:rotate-[-1.5deg] shadow-[0.5vw_0.8vw_0_rgba(23,59,42,0.16)] z-30">
           <div className="w-[10vw] max-[743px]:w-[32vw] mx-auto -mt-[3.2vw] max-[743px]:-mt-[9vw] mb-[0.9vw]">
             <TapeStrip variant="masking" />
           </div>
 
           <div className="space-y-[1.05vw] max-[743px]:space-y-[4vw]">
             <div>
-              <TagChip bg="#754402" ink="#F9D82C">
+              <TagChip bg="var(--color-dark)" ink="var(--color-accent)">
                 EMAIL
               </TagChip>
               <a
                 href={`mailto:${settings.email}`}
-                className="mt-1.5 block font-heading font-extrabold uppercase text-[1.6vw] max-[1279px]:text-[max(15px,1.6vw)] max-[743px]:text-[5.5vw] text-[#4C2C00] border-b border-dashed border-[#4C2C00]/40 pb-1 no-underline hover:opacity-80"
+                className="mt-1.5 block font-heading font-extrabold uppercase text-[1.6vw] max-[1279px]:text-[max(15px,1.6vw)] max-[743px]:text-[5.5vw] text-[var(--color-sticky-ink)] border-b border-dashed border-[var(--color-sticky-ink)]/35 pb-1 no-underline hover:opacity-80"
               >
                 {settings.email}
               </a>
@@ -120,12 +120,12 @@ export function ContactSheetForm({
 
             {settings.phone && (
               <div>
-                <TagChip bg="#754402" ink="#F9D82C">
+                <TagChip bg="var(--color-dark)" ink="var(--color-accent)">
                   PHONE
                 </TagChip>
                 <a
                   href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                  className="mt-1.5 block font-heading font-extrabold uppercase text-[1.6vw] max-[1279px]:text-[max(15px,1.6vw)] max-[743px]:text-[5.5vw] text-[#4C2C00] border-b border-dashed border-[#4C2C00]/40 pb-1 no-underline hover:opacity-80"
+                  className="mt-1.5 block font-heading font-extrabold uppercase text-[1.6vw] max-[1279px]:text-[max(15px,1.6vw)] max-[743px]:text-[5.5vw] text-[var(--color-sticky-ink)] border-b border-dashed border-[var(--color-sticky-ink)]/35 pb-1 no-underline hover:opacity-80"
                 >
                   {settings.phone}
                 </a>
@@ -133,25 +133,25 @@ export function ContactSheetForm({
             )}
 
             <div>
-              <TagChip bg="#754402" ink="#F9D82C">
+              <TagChip bg="var(--color-dark)" ink="var(--color-accent)">
                 LOCATION
               </TagChip>
-              <p className="mt-1.5 font-heading font-extrabold uppercase text-[1.45vw] max-[1279px]:text-[max(14px,1.45vw)] max-[743px]:text-[4.8vw] text-[#4C2C00] border-b border-dashed border-[#4C2C00]/40 pb-1">
+              <p className="mt-1.5 font-heading font-extrabold uppercase text-[1.45vw] max-[1279px]:text-[max(14px,1.45vw)] max-[743px]:text-[4.8vw] text-[var(--color-sticky-ink)] border-b border-dashed border-[var(--color-sticky-ink)]/35 pb-1">
                 {settings.location}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Cream Perforated Sheet */}
-        <div className="bg-[#FDFBE8] text-[#0D470C] rounded-[3.2vw] max-[743px]:rounded-[6.5vw] px-[6.5vw] max-[743px]:px-[6.5vw] pt-[5.5vw] max-[743px]:pt-[10vw] pb-[6vw] max-[743px]:pb-[10vw] relative shadow-[0.4vw_0.6vw_0_rgba(0,0,0,0.2)]">
+        {/* Warm Off-White Perforated Sheet */}
+        <div className="bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] rounded-[3.2vw] max-[743px]:rounded-[6.5vw] px-[6.5vw] max-[743px]:px-[6.5vw] pt-[5.5vw] max-[743px]:pt-[10vw] pb-[6vw] max-[743px]:pb-[10vw] relative shadow-[0.4vw_0.6vw_0_rgba(23,59,42,0.16)]">
           {/* Top Perforation Dots */}
           <div
             aria-hidden="true"
             className="absolute top-[1vw] max-[743px]:top-[2.6vw] left-[2vw] right-[2vw] h-[0.55vw] max-[743px]:h-[1.5vw]"
             style={{
               backgroundImage:
-                "radial-gradient(circle closest-side, #BDF400 96%, transparent)",
+                "radial-gradient(circle closest-side, var(--color-accent) 96%, transparent)",
               backgroundRepeat: "repeat-x",
               backgroundSize: "1.32vw 100%",
             }}
@@ -166,19 +166,19 @@ export function ContactSheetForm({
           {status === "success" ? (
             <div
               role="status"
-              className="bg-[#B6FE00]/35 border-2 border-[#013900] rounded-[2vw] max-[743px]:rounded-[5vw] p-[3vw] max-[743px]:p-[6vw] flex flex-col items-start gap-3"
+              className="bg-[var(--color-accent)]/25 border-2 border-[var(--color-dark)] rounded-[2vw] max-[743px]:rounded-[5vw] p-[3vw] max-[743px]:p-[6vw] flex flex-col items-start gap-3"
             >
-              <div className="flex items-center gap-2 text-[#013900] font-heading font-extrabold uppercase text-[2.2vw] max-[743px]:text-[6.5vw]">
+              <div className="flex items-center gap-2 text-[var(--color-dark)] font-heading font-extrabold uppercase text-[2.2vw] max-[743px]:text-[6.5vw]">
                 <Check className="w-6 h-6 stroke-[3]" />
                 <span>Message Received</span>
               </div>
-              <p className="font-body font-medium text-[1.15vw] max-[1279px]:text-[max(15px,1.15vw)] max-[743px]:text-[4vw] text-[#0D470C]">
+              <p className="font-body font-medium text-[1.15vw] max-[1279px]:text-[max(15px,1.15vw)] max-[743px]:text-[4vw] text-[var(--color-text-muted)]">
                 Thanks for reaching out! Satyam typically responds within 1–2 business days.
               </p>
               <button
                 type="button"
                 onClick={() => setStatus("idle")}
-                className="mt-2 px-5 py-2.5 rounded-full bg-[#013900] text-[#B6FE00] font-heading font-extrabold uppercase text-sm tracking-wide hover:opacity-90"
+                className="mt-2 px-5 py-2.5 rounded-full bg-[var(--color-dark)] text-[var(--color-accent)] font-heading font-extrabold uppercase text-sm tracking-wide hover:opacity-90"
               >
                 Send Another Note
               </button>
@@ -196,7 +196,7 @@ export function ContactSheetForm({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="NAME *"
-                    className="w-full h-[5.6vw] max-[1279px]:h-[56px] max-[743px]:h-[52px] bg-[#EBE4C6] text-[#7B5406] placeholder:text-[#7B5406]/55 placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.6vw] max-[743px]:px-4 font-body font-semibold text-[max(16px,1.1vw)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013900]"
+                    className="w-full h-[5.6vw] max-[1279px]:h-[56px] max-[743px]:h-[52px] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-dark)] placeholder:text-[var(--color-text-muted)] placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.6vw] max-[743px]:px-4 font-body font-semibold text-[max(16px,1.1vw)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
                   />
                 </label>
 
@@ -209,7 +209,7 @@ export function ContactSheetForm({
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="COMPANY / TEAM"
-                    className="w-full h-[5.6vw] max-[1279px]:h-[56px] max-[743px]:h-[52px] bg-[#EBE4C6] text-[#7B5406] placeholder:text-[#7B5406]/55 placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.6vw] max-[743px]:px-4 font-body font-semibold text-[max(16px,1.1vw)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013900]"
+                    className="w-full h-[5.6vw] max-[1279px]:h-[56px] max-[743px]:h-[52px] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-dark)] placeholder:text-[var(--color-text-muted)] placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.6vw] max-[743px]:px-4 font-body font-semibold text-[max(16px,1.1vw)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
                   />
                 </label>
 
@@ -221,7 +221,7 @@ export function ContactSheetForm({
                     value={roleOrPhone}
                     onChange={(e) => setRoleOrPhone(e.target.value)}
                     placeholder="PROJECT TYPE / TIMELINE"
-                    className="w-full h-[5.6vw] max-[1279px]:h-[56px] max-[743px]:h-[52px] bg-[#EBE4C6] text-[#7B5406] placeholder:text-[#7B5406]/55 placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.6vw] max-[743px]:px-4 font-body font-semibold text-[max(16px,1.1vw)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013900]"
+                    className="w-full h-[5.6vw] max-[1279px]:h-[56px] max-[743px]:h-[52px] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-dark)] placeholder:text-[var(--color-text-muted)] placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.6vw] max-[743px]:px-4 font-body font-semibold text-[max(16px,1.1vw)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
                   />
                 </label>
 
@@ -235,7 +235,7 @@ export function ContactSheetForm({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="EMAIL *"
-                    className="w-full h-[5.6vw] max-[1279px]:h-[56px] max-[743px]:h-[52px] bg-[#EBE4C6] text-[#7B5406] placeholder:text-[#7B5406]/55 placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.6vw] max-[743px]:px-4 font-body font-semibold text-[max(16px,1.1vw)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013900]"
+                    className="w-full h-[5.6vw] max-[1279px]:h-[56px] max-[743px]:h-[52px] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-dark)] placeholder:text-[var(--color-text-muted)] placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.6vw] max-[743px]:px-4 font-body font-semibold text-[max(16px,1.1vw)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
                   />
                 </label>
 
@@ -247,7 +247,7 @@ export function ContactSheetForm({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="TELL ME ABOUT YOUR PRODUCT OR IDEA *"
-                    className="w-full h-[10.8vw] max-[1279px]:h-[130px] bg-[#EBE4C6] text-[#7B5406] placeholder:text-[#7B5406]/55 placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] p-[1.6vw] max-[743px]:p-4 font-body font-semibold text-[max(16px,1.1vw)] resize-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013900]"
+                    className="w-full h-[10.8vw] max-[1279px]:h-[130px] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-dark)] placeholder:text-[var(--color-text-muted)] placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] p-[1.6vw] max-[743px]:p-4 font-body font-semibold text-[max(16px,1.1vw)] resize-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
                   />
                 </label>
 
@@ -264,7 +264,7 @@ export function ContactSheetForm({
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-[15vw] max-[1279px]:w-[160px] max-[743px]:w-full max-[743px]:h-[58px] shrink-0 bg-[#B6FE00] text-[#013900] hover:bg-[#013900] hover:text-[#B6FE00] transition-colors duration-300 rounded-[2.8vw] max-[743px]:rounded-[7vw] font-heading font-extrabold uppercase text-[2vw] max-[1279px]:text-[22px] flex items-center justify-center gap-2 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013900]"
+                className="w-[15vw] max-[1279px]:w-[160px] max-[743px]:w-full max-[743px]:h-[58px] shrink-0 bg-[var(--color-accent)] text-[var(--color-dark)] hover:bg-[var(--color-dark)] hover:text-[var(--color-accent)] transition-colors duration-300 rounded-[2.8vw] max-[743px]:rounded-[7vw] font-heading font-extrabold uppercase text-[2vw] max-[1279px]:text-[22px] flex items-center justify-center gap-2 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
               >
                 {status === "submitting" ? (
                   <>

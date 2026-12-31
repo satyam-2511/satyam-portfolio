@@ -71,13 +71,13 @@ export function PhilosophyConveyorBands({
     <div
       ref={rootRef}
       className={`relative w-full overflow-x-clip ${
-        topBiteFromLime ? "bg-transparent" : "bg-[#034102]"
+        topBiteFromLime ? "bg-transparent" : "bg-[var(--color-dark)]"
       } ${zClassName}`}
     >
       {/* Dual-Track Conveyor Belt */}
       <section
         id="philosophy"
-        className={`js-conveyor-section relative bg-[#034102] overflow-hidden paper-grain ${
+        className={`js-conveyor-section relative bg-[var(--color-dark)] overflow-hidden paper-grain ${
           topBiteFromLime
             ? "-mt-[var(--curve-depth)] pt-[calc(6vw+var(--curve-depth))] pb-[calc(6vw+var(--curve-depth))] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))] section-bite"
             : "py-[7vw] max-[743px]:py-[14vw]"
@@ -104,7 +104,7 @@ export function PhilosophyConveyorBands({
                 return (
                   <div
                     key={`${rIdx}-${cIdx}`}
-                    className={`relative h-[13.5vw] max-[743px]:h-[42vw] bg-[#013900] text-[#B6FE00] overflow-hidden shrink-0 flex items-center justify-center ${sizeCls}`}
+                    className={`relative h-[13.5vw] max-[743px]:h-[42vw] bg-[var(--color-dark-deep)] text-[var(--color-accent)] border border-[#26523C] overflow-hidden shrink-0 flex items-center justify-center ${sizeCls}`}
                   >
                     {card.image ? (
                       <PortfolioImage
@@ -115,7 +115,7 @@ export function PhilosophyConveyorBands({
                     ) : (
                       <div className="px-[3.4vw] max-[743px]:px-[8vw] flex items-start gap-[0.8vw]">
                         {card.index && (
-                          <span className="font-body font-bold text-[0.9vw] max-[743px]:text-[3vw] pt-1">
+                          <span className="font-body font-bold text-[0.9vw] max-[743px]:text-[3vw] pt-1 text-[var(--color-bg-secondary)]/75">
                             {card.index}
                           </span>
                         )}
@@ -124,7 +124,7 @@ export function PhilosophyConveyorBands({
                             {card.headline}
                           </h2>
                           {card.caption && (
-                            <p className="font-note text-[1.1vw] max-[743px]:text-[3.5vw] text-[#B6FE00]/80 mt-1">
+                            <p className="font-note text-[1.1vw] max-[743px]:text-[3.5vw] text-[var(--color-bg-secondary)]/85 mt-1">
                               {card.caption}
                             </p>
                           )}
@@ -141,7 +141,7 @@ export function PhilosophyConveyorBands({
 
       {/* Reason Curtain + Reimagine Collage */}
       <section
-        className={`relative bg-[#B6FE00] text-[#013900] px-[4vw] paper-grain overflow-x-clip ${
+        className={`relative bg-[var(--color-bg-secondary)] text-[var(--color-dark)] px-[4vw] paper-grain overflow-x-clip ${
           topBiteFromLime
             ? `-mt-[var(--curve-depth)] pt-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[calc(12vw+var(--curve-depth))] ${
                 children ? "pb-0" : "pb-[7vw] max-[743px]:pb-[12vw]"
@@ -151,7 +151,7 @@ export function PhilosophyConveyorBands({
         aria-label="Design Belief and Statement"
       >
         <div className="max-w-[1200px] mx-auto text-center flex flex-col items-center">
-          <TagChip bg="#013900" ink="#B6FE00" tiltDeg={-2}>
+          <TagChip bg="var(--color-dark)" ink="var(--color-accent)" tiltDeg={-2}>
             {data.reasonKicker}
           </TagChip>
           <h2 className="mt-[2vw] font-heading font-extrabold uppercase text-[10vw] max-[743px]:text-[18vw] leading-[0.78] tracking-[-0.03em]">
@@ -163,7 +163,7 @@ export function PhilosophyConveyorBands({
           </h2>
 
           {/* Taped Paper Statement Card */}
-          <div className="mt-[6vw] max-[743px]:mt-[12vw] w-full max-w-[980px] bg-[#FDFBE8] text-[#013900] rounded-[3vw] max-[743px]:rounded-[6vw] p-[5vw] max-[743px]:p-[7vw] max-[743px]:pt-[9vw] rotate-[-1.5deg] relative shadow-[0.6vw_0.9vw_0_rgba(0,0,0,0.22)]">
+          <div className="mt-[6vw] max-[743px]:mt-[12vw] w-full max-w-[980px] bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] rounded-[3vw] max-[743px]:rounded-[6vw] p-[5vw] max-[743px]:p-[7vw] max-[743px]:pt-[9vw] rotate-[-1.5deg] relative shadow-[0.6vw_0.9vw_0_rgba(23,59,42,0.16)]">
             <div className="w-[14vw] max-[743px]:w-[34vw] absolute -top-[2.2vw] max-[743px]:-top-[4.8vw] left-[12%] -rotate-[12deg]">
               <TapeStrip variant="masking" />
             </div>

@@ -280,7 +280,7 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
       <div
         ref={preloaderRef}
         style={{ display: "none" }}
-        className="fixed inset-0 z-[500] h-[calc(100svh+var(--curve-depth))] bg-[#B6FE00] arc-cut paper-grain items-center justify-center pointer-events-none"
+        className="fixed inset-0 z-[500] h-[calc(100svh+var(--curve-depth))] bg-[var(--color-bg-main)] arc-cut paper-grain items-center justify-center pointer-events-none"
         aria-hidden="true"
       >
         <div className="js-pre-badge w-[15vw] max-[743px]:w-[44vw] aspect-[191/118] relative z-10 pb-[var(--curve-depth)]">
@@ -295,7 +295,7 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
         className="fixed inset-0 z-[450] pointer-events-none overflow-hidden"
         aria-hidden="true"
       >
-        {["#FA8005", "#50CBFF", "#2E3EAC", "#FF7B5F", "#B6FE00"].map((color, idx) => (
+        {["#D47A42", "#5A8CA8", "#2C3A6E", "#E9EBDD", "#B7D77A"].map((color, idx) => (
           <div
             key={color}
             className="js-transition-band fixed inset-x-0 top-0 h-[calc(100svh+var(--curve-depth))] arc-cut"
@@ -307,7 +307,7 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
       {/* Top Masthead (absolute at top of page like Sweet Tape .top-band so logo never overlaps scrolled text) */}
       <header className="pointer-events-none absolute top-0 left-0 right-0 z-[110] font-heading">
         <div
-          className="absolute top-[var(--top-inset)] left-[1.1vw] max-[743px]:left-[3vw] pl-[0.85vw] max-[743px]:pl-[2.5vw] text-[1.28vw] max-[1279px]:text-[max(11px,1.28vw)] max-[743px]:text-[2.8vw] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#013900] bg-[#B6FE00]/80 backdrop-blur-[2px] rounded-[0.35vw] pr-[0.6vw] py-[0.25vw]"
+          className="absolute top-[var(--top-inset)] left-[1.1vw] max-[743px]:left-[3vw] pl-[0.85vw] max-[743px]:pl-[2.5vw] text-[1.28vw] max-[1279px]:text-[max(11px,1.28vw)] max-[743px]:text-[2.8vw] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[var(--color-dark)] bg-[var(--color-bg-main)]/90 border border-[var(--color-border)] backdrop-blur-[2px] rounded-[0.35vw] pr-[0.6vw] py-[0.25vw]"
         >
           <span
             aria-hidden="true"
@@ -329,7 +329,7 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
           <Link
             href="/"
             onClick={() => playClick(460)}
-            className="pointer-events-auto absolute top-[var(--top-inset)] left-1/2 -translate-x-1/2 w-[var(--top-mark-w)] h-[var(--top-mark-h)] transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#013900]"
+            className="pointer-events-auto absolute top-[var(--top-inset)] left-1/2 -translate-x-1/2 w-[var(--top-mark-w)] h-[var(--top-mark-h)] transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-dark)]"
             aria-label={`${settings.brandName} — Return to homepage`}
           >
             <BrandBadge variant="dark-on-lime" brandName={settings.brandName} />
@@ -390,7 +390,7 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
                         }
                       }}
                       tabIndex={menuOpen ? 0 : -1}
-                      className="menu-link group focus-visible:outline-2 focus-visible:outline-[#013900]"
+                      className="menu-link group focus-visible:outline-2 focus-visible:outline-[var(--color-dark)]"
                     >
                       {item.hoverThumb && (
                         <span className="menu-thumb relative" aria-hidden="true">
@@ -403,13 +403,13 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
                       )}
                       <span
                         className={`font-heading font-extrabold uppercase tracking-[-0.03em] leading-none text-[4.1vw] max-[743px]:text-[9vw] transition-transform duration-300 group-hover:translate-x-[0.2vw] ${
-                          isActive ? "underline decoration-[#B6FE00] decoration-[4px] underline-offset-4" : ""
+                          isActive ? "underline decoration-[var(--color-accent)] decoration-[4px] underline-offset-4" : ""
                         }`}
                       >
                         {item.label}
                       </span>
                       <span className="menu-arrow" aria-hidden="true">
-                        <ArrowUpRight className="w-[0.95vw] h-[0.95vw] max-[743px]:w-[3.2vw] max-[743px]:h-[3.2vw] stroke-[2.8] text-[#013900]" />
+                        <ArrowUpRight className="w-[0.95vw] h-[0.95vw] max-[743px]:w-[3.2vw] max-[743px]:h-[3.2vw] stroke-[2.8] text-[var(--color-dark)]" />
                       </span>
                     </Link>
                   </li>
@@ -417,7 +417,7 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
               })}
             </ul>
             <span className="menu-rule" aria-hidden="true" />
-            <div className="pt-[0.8vw] pb-[0.5vw] flex items-center justify-between text-[0.9vw] max-[743px]:text-[2.8vw] font-body font-semibold text-[#013900]/75">
+            <div className="pt-[0.8vw] pb-[0.5vw] flex items-center justify-between text-[0.9vw] max-[743px]:text-[2.8vw] font-body font-semibold text-[var(--color-text-muted)]">
               <span>{settings.availabilityText}</span>
             </div>
           </div>
@@ -431,9 +431,9 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
             playPeel();
             setMenuOpen((v) => !v);
           }}
-          className="menu-tab w-[9.3vw] ml-auto block relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013900]"
+          className="menu-tab w-[9.3vw] ml-auto block relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
         >
-          <span className="menu-tab-sheet font-heading font-bold uppercase tracking-[-0.03em] text-[1.39vw] max-[1279px]:text-[max(12px,1.39vw)] max-[743px]:text-[4.6vw] leading-[0.85] text-[#013900]">
+          <span className="menu-tab-sheet font-heading font-bold uppercase tracking-[-0.03em] text-[1.39vw] max-[1279px]:text-[max(12px,1.39vw)] max-[743px]:text-[4.6vw] leading-[0.85] text-[var(--color-dark)]">
             {menuOpen ? navigation.pullTabCloseLabel : navigation.pullTabOpenLabel}
           </span>
         </button>
@@ -445,12 +445,14 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
         aria-pressed={soundEnabled}
         aria-label={soundEnabled ? "Mute tactile audio feedback" : "Enable tactile audio feedback"}
         onClick={toggleSound}
-        className={`fixed bottom-[1.4vw] right-[1.4vw] max-[743px]:bottom-[4vw] max-[743px]:right-[4vw] z-[115] w-[5.95vw] h-[2.72vw] min-w-[68px] min-h-[32px] max-[743px]:w-[21vw] max-[743px]:h-[9.6vw] rounded-full border-[1.5px] border-[#013900] transition-colors duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.16)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#013900] ${
-          soundEnabled ? "bg-[#B6FE00] text-[#013900]" : "bg-white text-[#013900]/65"
+        className={`fixed bottom-[1.4vw] right-[1.4vw] max-[743px]:bottom-[4vw] max-[743px]:right-[4vw] z-[115] w-[5.95vw] h-[2.72vw] min-w-[68px] min-h-[32px] max-[743px]:w-[21vw] max-[743px]:h-[9.6vw] rounded-full border-[1.5px] border-[var(--color-dark)] transition-colors duration-300 shadow-[0_4px_12px_rgba(23,59,42,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)] ${
+          soundEnabled
+            ? "bg-[var(--color-accent)] text-[var(--color-dark)]"
+            : "bg-[var(--color-bg-main)] text-[var(--color-text-muted)]"
         }`}
       >
         <span
-          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[36%] aspect-square rounded-full border border-[#013900]/25 transition-all duration-300"
+          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[36%] aspect-square rounded-full border border-[var(--color-dark)]/25 transition-all duration-300"
           style={{
             left: soundEnabled ? "76%" : "24%",
             background: "radial-gradient(circle at 35% 35%, #f5e2a8, #c89d54)",
@@ -487,7 +489,7 @@ function ChromeInner({ settings, navigation, children }: SiteChromeProps) {
               <path
                 d="M4 3 L29 19 L17 22 L12 34 Z"
                 className="custom-cursor-path"
-                stroke="#013900"
+                stroke="#173B2A"
                 strokeWidth="2.4"
                 strokeLinejoin="round"
               />

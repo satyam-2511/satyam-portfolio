@@ -10,7 +10,7 @@ interface HandNoteProps {
 
 export function HandNote({
   text,
-  inkColor = "#b6fe00",
+  inkColor = "var(--color-accent)",
   className = "",
   width,
   tiltDeg = -7,

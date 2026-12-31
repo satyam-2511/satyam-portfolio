@@ -18,15 +18,15 @@ export function ExploreStamp({
   label = "EXPLORE",
   className = "",
   onClick,
-  faceColor = "#ffffff",
-  inkColor = "#013900",
-  discColor = "#b6fe00",
+  faceColor = "var(--color-bg-main)",
+  inkColor = "var(--color-dark)",
+  discColor = "var(--color-accent)",
 }: ExploreStampProps) {
   return (
     <Link
       href={href}
       onClick={onClick}
-      className={`explore-stamp group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#013900] ${className}`}
+      className={`explore-stamp group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-dark)] ${className}`}
       style={
         {
           "--explore-face": faceColor,

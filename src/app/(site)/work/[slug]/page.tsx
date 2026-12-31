@@ -47,9 +47,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
   }
 
   const currentIdx = allProjects.findIndex((p) => p.slug === project.slug);
+  const prevProject =
+    allProjects[(currentIdx - 1 + allProjects.length) % allProjects.length] ||
+    project;
   const nextProject =
     allProjects[(currentIdx + 1 + allProjects.length) % allProjects.length] ||
     project;
 
-  return <CaseStudyView project={project} nextProject={nextProject} />;
+  return (
+    <CaseStudyView
+      project={project}
+      prevProject={prevProject}
+      nextProject={nextProject}
+    />
+  );
 }

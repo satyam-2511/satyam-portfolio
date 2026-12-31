@@ -215,7 +215,7 @@ export function SiteFooter({ settings, navigation, projects }: SiteFooterProps) 
   }, [discItems]);
 
   return (
-    <footer className="relative z-[100] w-full -mt-[var(--curve-depth)] pt-[var(--curve-depth)] bg-[#034102] text-[#B6FE00] font-heading section-bite paper-grain overflow-x-clip">
+    <footer className="relative z-[100] w-full -mt-[var(--curve-depth)] pt-[var(--curve-depth)] bg-[var(--color-dark)] text-[var(--color-accent)] font-heading section-bite paper-grain overflow-x-clip">
       {/* Top Footer Links Bar */}
       <nav aria-label="Footer navigation" className="relative z-10">
         <ul className="list-none m-0 px-[1.4vw] pt-[3.2vw] flex justify-between items-start max-[743px]:grid max-[743px]:grid-cols-2 max-[743px]:gap-y-[4vw] max-[743px]:px-[5vw] max-[743px]:pt-[8vw]">
@@ -227,7 +227,7 @@ export function SiteFooter({ settings, navigation, projects }: SiteFooterProps) 
                 <Link
                   href={link.href}
                   onClick={() => playClick(440)}
-                  className={`footer-link group flex flex-col items-center gap-[0.6vw] text-[2.8vw] max-[743px]:text-[6.2vw] font-extrabold uppercase tracking-[-0.05vw] leading-none text-[#B6FE00] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B6FE00] max-[743px]:w-fit ${
+                  className={`footer-link group flex flex-col items-center gap-[0.6vw] text-[2.8vw] max-[743px]:text-[6.2vw] font-extrabold uppercase tracking-[-0.05vw] leading-none text-[var(--color-accent)] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] max-[743px]:w-fit ${
                     rightSide
                       ? "max-[743px]:flex-row max-[743px]:ml-auto"
                       : "max-[743px]:flex-row-reverse"
@@ -275,7 +275,7 @@ export function SiteFooter({ settings, navigation, projects }: SiteFooterProps) 
             arcDrop="0.85vw"
             arcTilt="6deg"
             lineGap="0.04em"
-            className="text-[13.5vw] max-[743px]:text-[19.5vw] leading-[0.78] text-[#B6FE00] text-center"
+            className="text-[13.5vw] max-[743px]:text-[19.5vw] leading-[0.78] text-[var(--color-accent)] text-center"
           />
         </div>
 
@@ -335,7 +335,7 @@ export function SiteFooter({ settings, navigation, projects }: SiteFooterProps) 
                     playClick(540);
                   }}
                   style={fallbackStyle}
-                  className="pointer-events-auto cursor-pointer absolute rounded-full bg-[#B6FE00] text-[#013900] grid place-items-center shadow-[0.2vw_0.3vw_0_rgba(0,0,0,0.3)] will-change-transform hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B6FE00] paper-grain overflow-hidden"
+                  className="pointer-events-auto cursor-pointer absolute rounded-full bg-[var(--color-accent)] text-[var(--color-dark)] grid place-items-center shadow-[0.2vw_0.3vw_0_rgba(0,0,0,0.28)] will-change-transform hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] paper-grain overflow-hidden"
                 >
                   <span className="relative z-10 w-full h-full grid place-items-center">
                     {renderSocialIcon(item.social.platform)}

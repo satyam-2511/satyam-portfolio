@@ -12,10 +12,10 @@ export function BrandBadge({
   showTm = true,
 }: BrandBadgeProps) {
   const isDark = variant === "dark-on-lime" || variant === "compact";
-  const badgeBg = isDark ? "#013900" : "#034102";
-  const badgeStroke = isDark ? "#013900" : "#B6FE00";
-  const textFill = "#FFFFFF";
-  const accentFill = "#B6FE00";
+  const badgeBg = isDark ? "var(--color-dark)" : "var(--color-dark)";
+  const badgeStroke = isDark ? "var(--color-dark)" : "var(--color-accent)";
+  const textFill = "var(--color-bg-main)";
+  const accentFill = "var(--color-accent)";
 
   return (
     <div
@@ -73,7 +73,7 @@ export function BrandBadge({
           <text
             x="198"
             y="24"
-            fill={isDark ? "#013900" : "#B6FE00"}
+            fill={isDark ? "var(--color-dark)" : "var(--color-accent)"}
             className="font-heading"
             style={{ fontWeight: 800, fontSize: "13px" }}
           >

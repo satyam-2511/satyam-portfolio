@@ -7,21 +7,35 @@
   --font-body: var(--font-inter-tight), "Inter Tight", Inter, system-ui, sans-serif;
   --font-note: var(--font-nothing-you-could-do), "Nothing You Could Do", cursive;
 
-  --surface-lime: #b6fe00;
-  --surface-forest: #034102;
-  --surface-forest-deep: #013900;
-  --surface-cream: #fdfbe8;
-  --surface-menu: #f4f3ef;
-  --surface-field: #ebe4c6;
-  --ink-forest: #013900;
-  --ink-lime: #b6fe00;
-  --ink-cardboard: #754402;
-  --ink-paper: #0d470c;
-  --ink-rule: #ded7b5;
+  /* Core Brand Color System */
+  --color-accent: #b7d77a;
+  --color-dark: #173b2a;
+  --color-dark-deep: #112c1f;
+  --color-bg-main: #f5f4eb;
+  --color-bg-secondary: #e9ebdd;
+  --color-bg-elevated: #faf9f2;
+  --color-text-muted: #687568;
+  --color-border: #d9dfd1;
+  --color-sticky-warm: #efe096;
+  --color-sticky-ink: #3e3314;
 
-  --stage-bg: #fa8005;
-  --sb-track: #013900;
-  --sb-thumb: #b6fe00;
+  /* Semantic Aliases */
+  --surface-lime: var(--color-accent);
+  --surface-forest: var(--color-dark);
+  --surface-forest-deep: var(--color-dark);
+  --surface-cream: var(--color-bg-main);
+  --surface-menu: var(--color-bg-secondary);
+  --surface-field: var(--color-bg-secondary);
+  --ink-forest: var(--color-dark);
+  --ink-lime: var(--color-accent);
+  --ink-cardboard: #6b4d28;
+  --ink-paper: var(--color-dark);
+  --ink-muted: var(--color-text-muted);
+  --ink-rule: var(--color-border);
+
+  --stage-bg: var(--color-bg-secondary);
+  --sb-track: var(--color-dark);
+  --sb-thumb: var(--color-accent);
 
   --section-curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1456 150.5' preserveAspectRatio='none'%3E%3Cpath d='M1456 0C801.9 272 212.833 113.333 0 0Z' fill='%23000'/%3E%3C/svg%3E");
   --section-bite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1456 150.5' preserveAspectRatio='none'%3E%3Cpath d='M0 0C212.833 113.333 801.9 272 1456 0L1456 150.5L0 150.5Z' fill='%23000'/%3E%3C/svg%3E");
@@ -36,10 +50,10 @@
   --ring-w: calc(var(--roll-size) * 0.12);
   --path-line: rgba(255, 255, 255, 0.55);
 
-  --tag-bg: #fcd805;
-  --tag-ink: #16110a;
-  --ink: #16110a;
-  --word-colour: #fcd805;
+  --tag-bg: var(--color-accent);
+  --tag-ink: var(--color-dark);
+  --ink: var(--color-dark);
+  --word-colour: var(--color-accent);
 
   --h2-size: 2.778vw;
   --h2-line: 2.431vw;
@@ -251,7 +265,7 @@ h6 {
 /* Handwritten Crosshair Annotations */
 .hand-note {
   --hand-w: 18vw;
-  --hand-ink: #b6fe00;
+  --hand-ink: var(--color-accent);
   width: var(--hand-w);
   height: calc(var(--hand-w) * 0.6875);
   pointer-events: none;
@@ -363,9 +377,9 @@ h6 {
 
 .explore-stamp {
   --explore-size: 11.5vw;
-  --explore-face: #ffffff;
-  --explore-ink: #013900;
-  --explore-disc: #b6fe00;
+  --explore-face: var(--color-bg-main);
+  --explore-ink: var(--color-dark);
+  --explore-disc: var(--color-accent);
   width: var(--explore-size);
   height: var(--explore-size);
   background: var(--explore-face);
@@ -460,9 +474,9 @@ h6 {
   --menu-thumb-radius: 1.6vw;
   --perf-mark: 0.208vw;
   --perf-pitch: 0.417vw;
-  --menu-ink: #013900;
-  --menu-paper: #f4f3ef;
-  --menu-dot: #b6fe00;
+  --menu-ink: var(--color-dark);
+  --menu-paper: var(--color-bg-secondary);
+  --menu-dot: var(--color-accent);
   width: var(--menu-w);
   z-index: 120;
   font-family: var(--font-heading);
@@ -478,10 +492,16 @@ h6 {
   pointer-events: auto;
 }
 
+.menu-tab {
+  filter: drop-shadow(0 4px 10px rgba(23, 59, 42, 0.12));
+}
+
 .menu-panel {
   background: var(--menu-paper);
+  border-left: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   border-radius: 0 0 0 1vw;
-  box-shadow: 0 14px 36px rgba(1, 57, 0, 0.16);
+  box-shadow: 0 14px 36px rgba(23, 59, 42, 0.14);
   overflow: hidden;
   transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
 }
@@ -740,12 +760,12 @@ h6 {
 }
 
 .custom-cursor-path {
-  fill: #fdfbe8;
+  fill: var(--color-bg-main);
   transition: fill 0.16s ease;
 }
 
 .custom-cursor[data-pointer="active"] .custom-cursor-path {
-  fill: #b6fe00;
+  fill: var(--color-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

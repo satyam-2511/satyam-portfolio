@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Compass, Heart, Layers, Sparkles, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Compass, Heart, Layers, Sparkles, Zap } from "lucide-react";
 import { CaseStudyBlock, ProjectItem } from "@/types/portfolio";
 import { TagChip } from "@/components/primitives/TagChip";
 import { WarpedText } from "@/components/primitives/WarpedText";
@@ -13,13 +13,34 @@ import { HandNote } from "@/components/primitives/HandNote";
 import { TapeStrip } from "@/components/primitives/TapeStrip";
 import { PortfolioImage } from "@/components/primitives/PortfolioImage";
 import { ImpactMetricsBlockView } from "@/components/work/ImpactMetricsBlockView";
+import { BrandIdentitySystemBlockView } from "@/components/work/BrandIdentitySystemBlockView";
+import { BrandShowcaseChapterBlockView } from "@/components/work/BrandShowcaseChapterBlockView";
 import { useTactileAudio } from "@/hooks/useWebAudioTactile";
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface CaseStudyViewProps {
   project: ProjectItem;
+  prevProject?: ProjectItem;
   nextProject: ProjectItem;
+}
+
+function isDarkCaseStudyBlock(block?: CaseStudyBlock | null): boolean {
+  if (!block) return false;
+  switch (block._type) {
+    case "storySplitBlock":
+    case "screensFanBlock":
+    case "impactMetricsBlock":
+    case "brandIdentitySystemBlock":
+      return true;
+    case "galleryReelBlock":
+    case "brandShowcaseChapterBlock":
+      return block.variant === "dark";
+    case "editorialTextBlock":
+      return block.variant === "forest" || block.variant === "moment";
+    default:
+      return false;
+  }
 }
 
 function renderInsightIcon(iconKey: string) {
@@ -40,7 +61,11 @@ function renderInsightIcon(iconKey: string) {
   }
 }
 
-export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
+export function CaseStudyView({
+  project,
+  prevProject,
+  nextProject,
+}: CaseStudyViewProps) {
   const { playClick } = useTactileAudio();
   const rootRef = useRef<HTMLDivElement>(null);
   const [activeInsight, setActiveInsight] = useState(0);
@@ -56,9 +81,17 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
     ...nextProject.paletteOverride,
   };
 
-  const isLightGround =
-    theme.bg.toLowerCase() === "#b6fe00" || theme.bg.toLowerCase() === "#f7d000";
-  const inkOnBg = isLightGround ? "#013900" : "#FDFBE8";
+  const lightGrounds = new Set([
+    "#f5f4eb",
+    "#e9ebdd",
+    "#b7d77a",
+    "#ded7c5",
+    "#c7d6cc",
+    "#b6fe00",
+    "#f7d000",
+  ]);
+  const isLightGround = lightGrounds.has(theme.bg.toLowerCase());
+  const inkOnBg = isLightGround ? "var(--color-dark)" : "var(--color-bg-main)";
 
   useEffect(() => {
     const el = rootRef.current;
@@ -74,7 +107,6 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       });
 
       gsap.utils.toArray<HTMLElement>(".js-cs-block").forEach((block) => {
-        if (block.classList.contains("js-reel-stage")) return;
         const inner = block.firstElementChild;
         if (!inner) return;
         gsap.from(inner, {
@@ -82,6 +114,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           opacity: 0,
           duration: 0.7,
           ease: "power2.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: block,
             start: "top 82%",
@@ -89,25 +122,6 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           },
         });
       });
-
-      // Horizontal reel scrub on desktop
-      const reelTrack = el.querySelector<HTMLElement>(".js-reel-track");
-      const reelStage = el.querySelector<HTMLElement>(".js-reel-stage");
-      if (reelTrack && reelStage && window.innerWidth >= 744) {
-        const shift = () => Math.max(0, reelTrack.scrollWidth - window.innerWidth + 120);
-        gsap.to(reelTrack, {
-          x: () => -shift(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: reelStage,
-            start: "top top",
-            end: () => `+=${shift()}`,
-            pin: true,
-            scrub: 0.9,
-            invalidateOnRefresh: true,
-          },
-        });
-      }
 
       ScrollTrigger.refresh();
     }, rootRef);
@@ -117,35 +131,54 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
 
   const renderBlock = (block: CaseStudyBlock, idx: number) => {
     switch (block._type) {
-      case "storySplitBlock":
+      case "storySplitBlock": {
+        const nextBlock =
+          idx < project.caseStudyBlocks.length - 1
+            ? project.caseStudyBlocks[idx + 1]
+            : null;
+        const nextBitesOverDark = Boolean(nextBlock);
+        const isNaturalSide = Boolean(
+          block.sidePhoto.width && block.sidePhoto.height
+        );
+
         return (
           <section
             key={block._key || idx}
-            className="js-cs-block relative py-[8vw] max-[743px]:py-[14vw] px-[3vw] max-[743px]:px-[5vw]"
-            style={{ backgroundColor: "#034102", color: "#B6FE00" }}
+            className={`js-cs-block relative pt-[8vw] max-[743px]:pt-[14vw] px-[3vw] max-[743px]:px-[5vw] paper-grain ${
+              nextBitesOverDark
+                ? "pb-[calc(8vw+var(--curve-depth))] max-[743px]:pb-[calc(14vw+var(--curve-depth))]"
+                : "pb-[8vw] max-[743px]:pb-[14vw]"
+            }`}
+            style={{ backgroundColor: "var(--color-dark)", color: "var(--color-accent)" }}
           >
-            <div className="max-w-[1320px] mx-auto grid grid-cols-[40vw_1fr] max-[743px]:grid-cols-1 gap-[5vw] max-[743px]:gap-[10vw] items-start">
-              {/* Left Tilted Taped Photo + Disc + Note */}
-              <div className="relative flex flex-col items-start">
-                <div className="relative w-[17vw] max-[743px]:w-[66vw] aspect-square rotate-[3.2deg] z-10 ml-[1vw]">
-                  <div className="w-[8vw] max-[743px]:w-[28vw] mx-auto -mb-[2vw] relative z-20">
+            <div className="max-w-[1320px] mx-auto grid grid-cols-[34vw_1fr] max-[743px]:grid-cols-1 gap-[5vw] max-[743px]:gap-[10vw] items-start relative z-10">
+              {/* Left Tilted Taped Photo + Note */}
+              <div className="relative flex flex-col items-start max-[743px]:items-center">
+                <div
+                  className={`relative w-[29vw] max-[743px]:w-[74vw] rotate-[3.2deg] z-10 ml-[1.5vw] max-[743px]:ml-0 ${
+                    isNaturalSide ? "" : "aspect-square"
+                  }`}
+                >
+                  <div className="w-[10.5vw] max-[743px]:w-[30vw] mx-auto -mb-[2.2vw] max-[743px]:-mb-[6vw] relative z-20">
                     <TapeStrip variant="masking" />
                   </div>
-                  <div className="relative w-full h-full rounded-[1.8vw] max-[743px]:rounded-[6vw] overflow-hidden shadow-[0.7vw_1vw_0_rgba(0,0,0,0.34)]">
+                  <div
+                    className={`relative w-full rounded-[2vw] max-[743px]:rounded-[6vw] overflow-hidden shadow-[0.7vw_1vw_0_rgba(0,0,0,0.3)] ${
+                      isNaturalSide ? "" : "h-full"
+                    }`}
+                  >
                     <PortfolioImage
                       image={block.sidePhoto}
-                      sizes="(max-width: 743px) 66vw, 18vw"
-                      className="object-cover"
+                      fill={!isNaturalSide}
+                      sizes="(max-width: 743px) 74vw, 30vw"
+                      className={isNaturalSide ? "w-full h-auto block" : "object-cover"}
+                      eager={idx === 0}
                     />
                   </div>
                 </div>
 
-                <div className="w-[22vw] max-[743px]:w-[48vw] aspect-square -mt-[6vw] ml-[10vw] max-[743px]:ml-[24vw] relative z-20">
-                  <ProjectDisc project={project} />
-                </div>
-
-                <div className="mt-[2.5vw] pl-[1vw]">
-                  <HandNote text={block.noteText} inkColor="#B6FE00" width="16vw" />
+                <div className="mt-[4vw] max-[743px]:mt-[10vw] max-[743px]:mb-[12vw] pl-[1.5vw] max-[743px]:pl-0 max-[743px]:self-start">
+                  <HandNote text={block.noteText} inkColor="var(--color-accent)" width="16vw" />
                 </div>
               </div>
 
@@ -155,7 +188,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                   {block.eyebrow}
                 </TagChip>
 
-                <h2 className="font-heading font-extrabold uppercase text-[4.8vw] max-[743px]:text-[10.5vw] leading-[0.88] tracking-[-0.03em] text-[#B6FE00]">
+                <h2 className="font-heading font-extrabold uppercase text-[4.8vw] max-[743px]:text-[10.5vw] leading-[0.88] tracking-[-0.03em] text-[var(--color-accent)]">
                   {block.headline}
                 </h2>
 
@@ -163,7 +196,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                   {block.bodyParagraphs.map((para, pIdx) => (
                     <p
                       key={pIdx}
-                      className="font-body font-medium text-[1.22vw] max-[1279px]:text-[max(15px,1.22vw)] max-[743px]:text-[4.1vw] leading-[1.55] text-[#FDFBE8]/90 max-w-[60ch]"
+                      className="font-body font-medium text-[1.22vw] max-[1279px]:text-[max(15px,1.22vw)] max-[743px]:text-[4.1vw] leading-[1.55] text-[var(--color-bg-main)]/90 max-w-[60ch]"
                     >
                       {para}
                     </p>
@@ -173,19 +206,20 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             </div>
           </section>
         );
+      }
 
       case "screensFanBlock":
         return (
           <section
             key={block._key || idx}
-            className="js-cs-block relative py-[8vw] max-[743px]:py-[16vw] px-[3vw] bg-[#034102] text-[#B6FE00] paper-grain overflow-x-clip"
+            className="js-cs-block relative py-[8vw] max-[743px]:py-[16vw] px-[3vw] bg-[var(--color-dark)] text-[var(--color-accent)] paper-grain overflow-x-clip"
           >
-            <div className="max-w-[1320px] mx-auto">
+            <div className="max-w-[1320px] mx-auto relative z-10">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-[4vw] max-[743px]:mb-[8vw]">
                 <h2 className="font-heading font-extrabold uppercase text-[4.5vw] max-[743px]:text-[11vw] leading-[0.88] tracking-[-0.03em]">
                   {block.sectionTitle}
                 </h2>
-                <span className="font-note text-[1.25vw] max-[1279px]:text-[max(13px,1.25vw)] max-[743px]:text-[4.2vw] text-[#B6FE00]">
+                <span className="font-note text-[1.25vw] max-[1279px]:text-[max(13px,1.25vw)] max-[743px]:text-[4.2vw] text-[var(--color-accent)]">
                   {block.hintText} ↘
                 </span>
               </div>
@@ -207,7 +241,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                           setOpenFanCard(isOpen ? null : cIdx);
                         }
                       }}
-                      className={`group relative w-[27vw] max-[743px]:w-[78vw] aspect-square rounded-[5.8vw] max-[743px]:rounded-[14vw] p-[2vw] max-[743px]:p-[6vw] cursor-pointer overflow-hidden shadow-[0.4vw_0.6vw_0_rgba(0,0,0,0.3)] transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-white ${
+                      className={`group relative w-[27vw] max-[743px]:w-[78vw] aspect-square rounded-[5.8vw] max-[743px]:rounded-[14vw] p-[2vw] max-[743px]:p-[6vw] cursor-pointer overflow-hidden shadow-[0.4vw_0.6vw_0_rgba(0,0,0,0.28)] transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-white ${
                         cIdx === 1 ? "md:-mt-[3vw]" : "md:mt-[2vw]"
                       }`}
                       style={{
@@ -229,7 +263,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
 
                       {/* Hover / Tap Deliverables Drawer */}
                       <div
-                        className={`absolute left-[6%] right-[6%] bottom-[6%] rounded-full bg-[#034102] text-[#B6FE00] px-[1.2vw] max-[743px]:px-[4vw] py-[0.85vw] max-[743px]:py-[3vw] flex items-center justify-between gap-2 transition-all duration-300 ${
+                        className={`absolute left-[6%] right-[6%] bottom-[6%] rounded-full bg-[var(--color-dark)] text-[var(--color-accent)] px-[1.2vw] max-[743px]:px-[4vw] py-[0.85vw] max-[743px]:py-[3vw] flex items-center justify-between gap-2 transition-all duration-300 ${
                           isOpen
                             ? "opacity-100 translate-y-0"
                             : "opacity-0 translate-y-[25%] group-hover:opacity-100 group-hover:translate-y-0"
@@ -254,7 +288,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
         return (
           <section
             key={block._key || idx}
-            className="js-cs-block relative py-[8vw] max-[743px]:py-[14vw] px-[3vw] max-[743px]:px-[5vw] bg-[#B6FE00] text-[#013900] section-bite paper-grain"
+            className="js-cs-block relative py-[8vw] max-[743px]:py-[14vw] px-[3vw] max-[743px]:px-[5vw] bg-[var(--color-bg-secondary)] text-[var(--color-dark)] section-bite paper-grain"
           >
             <div className="max-w-[1380px] mx-auto grid grid-cols-[1fr_auto_1fr] max-[743px]:grid-cols-1 items-center gap-[4vw] max-[743px]:gap-[6vw]">
               <h2 className="font-heading font-extrabold uppercase text-[8vw] max-[743px]:text-[15vw] leading-[0.8] tracking-[-0.03em] text-left max-[743px]:text-center">
@@ -274,10 +308,10 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                         setActiveInsight(iIdx);
                       }}
                       aria-expanded={isOpen}
-                      className={`w-full rounded-[4vw] max-[743px]:rounded-[9vw] p-[2vw] max-[743px]:p-[6vw] text-center transition-all duration-400 cursor-pointer flex flex-col items-center focus-visible:outline-2 focus-visible:outline-[#013900] ${
+                      className={`w-full rounded-[4vw] max-[743px]:rounded-[9vw] p-[2vw] max-[743px]:p-[6vw] text-center transition-all duration-400 cursor-pointer flex flex-col items-center focus-visible:outline-2 focus-visible:outline-[var(--color-dark)] ${
                         isOpen
-                          ? "bg-[#0D470C] text-[#B6FE00] shadow-[0_14px_30px_rgba(0,0,0,0.2)]"
-                          : "bg-[#9BDC00] text-[#013900] hover:bg-[#91CE00]"
+                          ? "bg-[var(--color-dark)] text-[var(--color-accent)] shadow-[0_14px_30px_rgba(23,59,42,0.18)]"
+                          : "bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] hover:bg-[var(--color-accent)]/40"
                       }`}
                     >
                       <span className="font-heading font-extrabold uppercase text-[3.4vw] max-[743px]:text-[9vw] leading-[0.85] tracking-[-0.02em]">
@@ -286,7 +320,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
 
                       {isOpen && (
                         <div className="mt-[1.4vw] max-[743px]:mt-[4vw] flex flex-col items-center gap-[1vw] max-[743px]:gap-[3vw]">
-                          <div className="text-[#B6FE00]">
+                          <div className="text-[var(--color-accent)]">
                             {renderInsightIcon(item.iconKey)}
                           </div>
                           <p className="font-body font-semibold text-[1.08vw] max-[1279px]:text-[max(14px,1.08vw)] max-[743px]:text-[3.8vw] leading-[1.35] max-w-[26ch]">
@@ -307,89 +341,97 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
         );
 
       case "galleryReelBlock": {
+        const isDark = block.variant === "dark";
         const prevBlock = idx > 0 ? project.caseStudyBlocks[idx - 1] : null;
-        const prevIsDark =
-          prevBlock?._type === "storySplitBlock" ||
-          prevBlock?._type === "screensFanBlock" ||
-          prevBlock?._type === "impactMetricsBlock" ||
-          (prevBlock?._type === "editorialTextBlock" &&
-            (prevBlock.variant === "forest" || prevBlock.variant === "moment"));
-        const hasNextBlock = idx < project.caseStudyBlocks.length - 1;
+        const prevIsDark = isDarkCaseStudyBlock(prevBlock);
+        const useBite = isDark || prevIsDark;
+        const nextBlock =
+          idx < project.caseStudyBlocks.length - 1
+            ? project.caseStudyBlocks[idx + 1]
+            : null;
+        const hasNextBlock =
+          isDark ||
+          isDarkCaseStudyBlock(nextBlock) ||
+          nextBlock?._type === "insightStackBlock";
+        const showHeader = !block.hideHeader && block.claimLines.length > 0;
 
         return (
           <section
             key={block._key || idx}
-            className={`js-cs-block js-reel-stage relative bg-[#B6FE00] text-[#013900] overflow-hidden paper-grain ${
-              prevIsDark ? "-mt-[var(--curve-depth)] section-bite" : ""
+            className={`js-cs-block relative overflow-x-clip paper-grain ${
+              isDark
+                ? "bg-[var(--color-dark)] text-[var(--color-accent)]"
+                : "bg-[var(--color-bg-secondary)] text-[var(--color-dark)]"
+            } ${
+              useBite
+                ? "-mt-[var(--curve-depth)] section-bite"
+                : idx > 0
+                  ? "-mt-[2px]"
+                  : ""
             }`}
           >
             <div
-              className={`${
-                prevIsDark
+              className={`w-full mx-auto px-[2vw] max-[743px]:px-[3vw] relative z-10 ${
+                useBite
                   ? hasNextBlock
                     ? "pt-[calc(7vw+var(--curve-depth))] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))]"
                     : "pt-[calc(7vw+var(--curve-depth))] pb-[7vw] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[12vw]"
                   : hasNextBlock
-                    ? "pt-[7vw] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[12vw] max-[743px]:pb-[calc(12vw+var(--curve-depth))]"
-                    : "py-[7vw] max-[743px]:py-[12vw]"
+                    ? "pt-[calc(7vw+2px)] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[calc(12vw+2px)] max-[743px]:pb-[calc(12vw+var(--curve-depth))]"
+                    : "pt-[calc(7vw+2px)] pb-[7vw] max-[743px]:pt-[calc(12vw+2px)] max-[743px]:pb-[12vw]"
               }`}
             >
-              <div className="js-reel-track flex max-[743px]:flex-col items-center gap-[2vw] max-[743px]:gap-[7vw] px-[3vw] max-[743px]:px-[5vw] md:w-max">
-                {/* Lead Photo */}
-                {block.images[0] && (
-                  <div
-                    className={`relative w-[54vw] max-[743px]:w-full rounded-[4.8vw] max-[743px]:rounded-[7vw] overflow-hidden shadow-[0.4vw_0.6vw_0_rgba(0,0,0,0.22)] shrink-0 ${
-                      block.images[0].width &&
-                      block.images[0].height &&
-                      block.images[0].width / block.images[0].height >= 1.55
-                        ? "aspect-video"
-                        : "aspect-[3/2]"
-                    }`}
-                  >
-                    <PortfolioImage
-                      image={block.images[0]}
-                      sizes="(max-width: 743px) 92vw, 56vw"
-                      className="object-cover"
-                      priority
-                    />
-                  </div>
-                )}
-
-                {/* Claim + Badge + Kraft Tape Bridge */}
-                <div className="relative flex flex-col items-start justify-center px-[3vw] max-[743px]:px-0 shrink-0 max-w-[38vw] max-[743px]:max-w-none">
-                  <h2 className="font-heading font-extrabold uppercase text-[5.5vw] max-[743px]:text-[12vw] leading-[0.8] tracking-[-0.03em] text-[#013900]">
+              {/* Section Header: Claim + Disc + HandNote */}
+              {showHeader && (
+                <div className="max-w-[1380px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-[3vw] max-[743px]:gap-[6vw] mb-[4vw] max-[743px]:mb-[10vw]">
+                  <h2 className="font-heading font-extrabold uppercase text-[5.5vw] max-[743px]:text-[12vw] leading-[0.82] tracking-[-0.03em] text-[var(--color-dark)]">
                     {block.claimLines.map((line) => (
                       <span key={line} className="block">
                         {line}
                       </span>
                     ))}
                   </h2>
-                  <div className="mt-[2vw] flex items-center gap-[2vw]">
-                    <div className="w-[10vw] max-[743px]:w-[28vw] aspect-square">
+
+                  <div className="flex items-center gap-[2vw] max-[743px]:gap-[5vw] md:pr-[6.5vw] shrink-0">
+                    <div className="w-[9.5vw] max-[743px]:w-[26vw] aspect-square shrink-0">
                       <ProjectDisc project={project} sizeLabel={block.badgeSubtitle} />
                     </div>
-                    <HandNote text={block.noteText} inkColor="#013900" width="14vw" />
-                  </div>
-                </div>
-
-                {/* Vertical Kraft Tape Anchor */}
-                <div className="hidden md:block w-[9vw] shrink-0 rotate-[3deg]">
-                  <TapeStrip variant="kraft" orientation="vertical" />
-                </div>
-
-                {/* Subsequent Reel Frames */}
-                {block.images.slice(1).map((img, gIdx) => (
-                  <div
-                    key={gIdx}
-                    className="relative w-[54vw] max-[743px]:w-full aspect-[3/2] rounded-[5.5vw] max-[743px]:rounded-[8vw] overflow-hidden shadow-[0.4vw_0.6vw_0_rgba(0,0,0,0.22)] shrink-0"
-                  >
-                    <PortfolioImage
-                      image={img}
-                      sizes="(max-width: 743px) 92vw, 56vw"
-                      className="object-cover"
+                    <HandNote
+                      text={block.noteText}
+                      inkColor="var(--color-dark)"
+                      width="15vw"
+                      className="max-[743px]:!w-[54vw] max-[743px]:!h-auto max-[743px]:pb-[4vw]"
                     />
                   </div>
-                ))}
+                </div>
+              )}
+
+              {/* Full-Viewport Vertical Showcase Stack (1 Frame Per Row, Zero Cropping) */}
+              <div className="flex flex-col items-center gap-[3.5vw] max-[743px]:gap-[6vw]">
+                {block.images.map((img, gIdx) => {
+                  const ratio = img.width && img.height ? img.width / img.height : 1.5;
+                  return (
+                    <div
+                      key={gIdx}
+                      style={{
+                        maxWidth: `min(100%, calc(88vh * ${ratio.toFixed(4)}))`,
+                      }}
+                      className={`relative w-full mx-auto rounded-[2.2vw] max-[743px]:rounded-[4.5vw] overflow-hidden border ${
+                        isDark
+                          ? "border-white/15 bg-[#1A1A1A] shadow-[0.45vw_0.65vw_0_rgba(0,0,0,0.3)]"
+                          : "border-[var(--color-border)] bg-[var(--color-bg-main)] shadow-[0.35vw_0.55vw_0_rgba(23,59,42,0.14)]"
+                      }`}
+                    >
+                      <PortfolioImage
+                        image={img}
+                        fill={false}
+                        eager
+                        sizes="(max-width: 743px) 94vw, 96vw"
+                        className="w-full h-auto block"
+                      />
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </section>
@@ -399,23 +441,19 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       case "editorialTextBlock": {
         const variant = block.variant || "paper";
         const prevBlock = idx > 0 ? project.caseStudyBlocks[idx - 1] : null;
-        const prevIsDark =
-          prevBlock?._type === "storySplitBlock" ||
-          prevBlock?._type === "screensFanBlock" ||
-          (prevBlock?._type === "editorialTextBlock" &&
-            (prevBlock.variant === "forest" || prevBlock.variant === "moment"));
+        const prevIsDark = isDarkCaseStudyBlock(prevBlock);
 
         if (variant === "forest") {
           return (
             <section
               key={block._key || idx}
-              className="js-cs-block relative -mt-[var(--curve-depth)] pt-[calc(6vw+var(--curve-depth))] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))] px-[3vw] max-[743px]:px-[5vw] bg-[#034102] text-[#B6FE00] section-bite paper-grain"
+              className="js-cs-block relative -mt-[var(--curve-depth)] pt-[calc(6vw+var(--curve-depth))] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))] px-[3vw] max-[743px]:px-[5vw] bg-[var(--color-dark)] text-[var(--color-accent)] section-bite paper-grain"
             >
-              <div className="max-w-[1260px] mx-auto">
-                <TagChip bg="#B6FE00" ink="#013900" tiltDeg={-1.5}>
+              <div className="max-w-[1260px] mx-auto relative z-10">
+                <TagChip bg="var(--color-accent)" ink="var(--color-dark)" tiltDeg={-1.5}>
                   {block.eyebrow}
                 </TagChip>
-                <h2 className="mt-[1.4vw] max-[743px]:mt-[4vw] font-heading font-extrabold uppercase text-[5.4vw] max-[743px]:text-[11.5vw] leading-[0.86] tracking-[-0.03em] text-[#B6FE00]">
+                <h2 className="mt-[1.4vw] max-[743px]:mt-[4vw] font-heading font-extrabold uppercase text-[5.4vw] max-[743px]:text-[11.5vw] leading-[0.86] tracking-[-0.03em] text-[var(--color-accent)]">
                   {block.heading}
                 </h2>
                 {block.paragraphs.length > 0 && (
@@ -423,7 +461,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                     {block.paragraphs.map((p, pIdx) => (
                       <p
                         key={pIdx}
-                        className="font-body font-medium text-[1.28vw] max-[1279px]:text-[max(16px,1.28vw)] max-[743px]:text-[4.2vw] leading-[1.5] text-[#FDFBE8]/90 max-w-[54ch]"
+                        className="font-body font-medium text-[1.28vw] max-[1279px]:text-[max(16px,1.28vw)] max-[743px]:text-[4.2vw] leading-[1.5] text-[var(--color-bg-main)]/90 max-w-[54ch]"
                       >
                         {p}
                       </p>
@@ -432,7 +470,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                 )}
 
                 {block.listTitle && (
-                  <h3 className="mt-[2.8vw] max-[743px]:mt-[6vw] font-heading font-extrabold uppercase text-[1.65vw] max-[1279px]:text-[max(16px,1.65vw)] max-[743px]:text-[5vw] tracking-wide text-[#B6FE00]">
+                  <h3 className="mt-[2.8vw] max-[743px]:mt-[6vw] font-heading font-extrabold uppercase text-[1.65vw] max-[1279px]:text-[max(16px,1.65vw)] max-[743px]:text-[5vw] tracking-wide text-[var(--color-accent)]">
                     {block.listTitle}
                   </h3>
                 )}
@@ -446,7 +484,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                     {block.items.map((item, iIdx) => (
                       <li
                         key={iIdx}
-                        className={`bg-[#FDFBE8] text-[#013900] rounded-[2.4vw] max-[743px]:rounded-[5.5vw] p-[2.2vw] max-[743px]:p-[6vw] shadow-[0.4vw_0.6vw_0_rgba(0,0,0,0.3)] flex flex-col justify-between gap-[1vw] ${
+                        className={`bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] rounded-[2.4vw] max-[743px]:rounded-[5.5vw] p-[2.2vw] max-[743px]:p-[6vw] shadow-[0.4vw_0.6vw_0_rgba(0,0,0,0.24)] flex flex-col justify-between gap-[1vw] ${
                           iIdx % 3 === 0
                             ? "md:rotate-[-1.2deg]"
                             : iIdx % 3 === 2
@@ -454,16 +492,16 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                               : ""
                         }`}
                       >
-                        <span className="w-[2.4vw] h-[2.4vw] max-[1279px]:w-[34px] max-[1279px]:h-[34px] rounded-full bg-[#B6FE00] text-[#013900] font-heading font-extrabold text-[1.05vw] max-[1279px]:text-[14px] grid place-items-center">
+                        <span className="w-[2.4vw] h-[2.4vw] max-[1279px]:w-[34px] max-[1279px]:h-[34px] rounded-full bg-[var(--color-accent)] text-[var(--color-dark)] font-heading font-extrabold text-[1.05vw] max-[1279px]:text-[14px] grid place-items-center">
                           {String(iIdx + 1).padStart(2, "0")}
                         </span>
                         <div>
                           {item.lead && (
-                            <h3 className="font-heading font-extrabold uppercase text-[2vw] max-[1279px]:text-[max(20px,2vw)] max-[743px]:text-[6.2vw] leading-[0.95] text-[#013900]">
+                            <h3 className="font-heading font-extrabold uppercase text-[2vw] max-[1279px]:text-[max(20px,2vw)] max-[743px]:text-[6.2vw] leading-[0.95] text-[var(--color-dark)]">
                               {item.lead}
                             </h3>
                           )}
-                          <p className="mt-[0.55vw] max-[743px]:mt-[2vw] font-body font-medium text-[1.08vw] max-[1279px]:text-[max(15px,1.08vw)] max-[743px]:text-[3.9vw] leading-[1.45] text-[#0D470C]/85">
+                          <p className="mt-[0.55vw] max-[743px]:mt-[2vw] font-body font-medium text-[1.08vw] max-[1279px]:text-[max(15px,1.08vw)] max-[743px]:text-[3.9vw] leading-[1.45] text-[var(--color-dark)]/80">
                             {item.body}
                           </p>
                         </div>
@@ -473,7 +511,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                 )}
 
                 {block.calloutQuote && (
-                  <p className="mt-[2vw] max-[743px]:mt-[5vw] font-body font-semibold text-[1.08vw] max-[1279px]:text-[max(14px,1.08vw)] max-[743px]:text-[3.8vw] text-[#B6FE00]/85 italic">
+                  <p className="mt-[2vw] max-[743px]:mt-[5vw] font-body font-semibold text-[1.08vw] max-[1279px]:text-[max(14px,1.08vw)] max-[743px]:text-[3.8vw] text-[var(--color-accent)]/85 italic">
                     {block.calloutQuote}
                   </p>
                 )}
@@ -486,20 +524,20 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
           return (
             <section
               key={block._key || idx}
-              className="js-cs-block relative -mt-[var(--curve-depth)] pt-[calc(7vw+var(--curve-depth))] pb-[calc(8vw+var(--curve-depth))] max-[743px]:pt-[calc(12vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))] px-[4vw] max-[743px]:px-[5vw] bg-[#034102] text-[#B6FE00] section-bite paper-grain"
+              className="js-cs-block relative -mt-[var(--curve-depth)] pt-[calc(7vw+var(--curve-depth))] pb-[calc(8vw+var(--curve-depth))] max-[743px]:pt-[calc(12vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))] px-[4vw] max-[743px]:px-[5vw] bg-[var(--color-dark)] text-[var(--color-accent)] section-bite paper-grain"
             >
-              <div className="max-w-[1260px] mx-auto grid grid-cols-[1fr_1.15fr] max-[900px]:grid-cols-1 gap-[4.5vw] max-[743px]:gap-[8vw] items-center">
+              <div className="max-w-[1260px] mx-auto grid grid-cols-[1fr_1.15fr] max-[900px]:grid-cols-1 gap-[4.5vw] max-[743px]:gap-[8vw] items-center relative z-10">
                 <div className="space-y-[1.6vw] max-[743px]:space-y-[4vw]">
-                  <TagChip bg="#F9D82C" ink="#4C2C00" tiltDeg={-1.8}>
+                  <TagChip bg="var(--color-accent)" ink="var(--color-dark)" tiltDeg={-1.8}>
                     {block.eyebrow}
                   </TagChip>
-                  <h2 className="font-heading font-extrabold uppercase text-[5.4vw] max-[743px]:text-[11.5vw] leading-[0.86] tracking-[-0.03em] text-[#B6FE00]">
+                  <h2 className="font-heading font-extrabold uppercase text-[5.4vw] max-[743px]:text-[11.5vw] leading-[0.86] tracking-[-0.03em] text-[var(--color-accent)]">
                     {block.heading}
                   </h2>
                 </div>
 
-                {/* Tilted Yellow Taped Field-Note Card */}
-                <div className="relative bg-[#F9D82C] text-[#4C2C00] rounded-[1vw] max-[743px]:rounded-[3vw] px-[3.2vw] max-[743px]:px-[6.5vw] py-[3.4vw] max-[743px]:py-[7.5vw] rotate-[-1.4deg] shadow-[0.5vw_0.8vw_0_rgba(0,0,0,0.3)]">
+                {/* Tilted Warm Field-Note Card */}
+                <div className="relative bg-[var(--color-sticky-warm)] text-[var(--color-sticky-ink)] rounded-[1vw] max-[743px]:rounded-[3vw] px-[3.2vw] max-[743px]:px-[6.5vw] py-[3.4vw] max-[743px]:py-[7.5vw] rotate-[-1.4deg] shadow-[0.5vw_0.8vw_0_rgba(0,0,0,0.26)]">
                   <div className="w-[11vw] max-[743px]:w-[34vw] mx-auto -mt-[4.8vw] max-[743px]:-mt-[10.5vw] mb-[1.6vw] max-[743px]:mb-[4vw]">
                     <TapeStrip variant="masking" />
                   </div>
@@ -509,7 +547,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                         key={pIdx}
                         className={`font-body leading-[1.52] ${
                           pIdx === block.paragraphs.length - 1
-                            ? "font-bold text-[1.26vw] max-[1279px]:text-[max(16px,1.26vw)] max-[743px]:text-[4.2vw] border-t border-dashed border-[#4C2C00]/35 pt-[1.2vw] max-[743px]:pt-[3.5vw]"
+                            ? "font-bold text-[1.26vw] max-[1279px]:text-[max(16px,1.26vw)] max-[743px]:text-[4.2vw] border-t border-dashed border-[var(--color-sticky-ink)]/35 pt-[1.2vw] max-[743px]:pt-[3.5vw]"
                             : "font-semibold text-[1.18vw] max-[1279px]:text-[max(15px,1.18vw)] max-[743px]:text-[4vw]"
                         }`}
                       >
@@ -524,19 +562,38 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
         }
 
         const isBlueprint = variant === "blueprint";
-        const useBite = isBlueprint || prevIsDark;
+        const useBite = prevIsDark;
+        const nextBlock =
+          idx < project.caseStudyBlocks.length - 1
+            ? project.caseStudyBlocks[idx + 1]
+            : null;
+        const nextUsesBite =
+          nextBlock?._type === "insightStackBlock" ||
+          isDarkCaseStudyBlock(nextBlock);
 
         return (
           <section
             key={block._key || idx}
-            className={`js-cs-block bg-[#B6FE00] px-[4vw] paper-grain ${
+            className={`js-cs-block relative bg-[var(--color-bg-secondary)] px-[4vw] paper-grain ${
               useBite
-                ? "-mt-[var(--curve-depth)] pt-[calc(6vw+var(--curve-depth))] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[calc(10vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))] section-bite"
-                : "pt-[5vw] pb-[calc(7vw+var(--curve-depth))] max-[743px]:pt-[9vw] max-[743px]:pb-[calc(12vw+var(--curve-depth))]"
+                ? `-mt-[var(--curve-depth)] pt-[calc(6vw+var(--curve-depth))] max-[743px]:pt-[calc(10vw+var(--curve-depth))] section-bite ${
+                    nextUsesBite
+                      ? "pb-[calc(7vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))]"
+                      : "pb-[3.5vw] max-[743px]:pb-[6vw]"
+                  }`
+                : `${
+                    idx > 0
+                      ? "-mt-[2px] pt-[calc(3.5vw+2px)] max-[743px]:pt-[calc(6vw+2px)]"
+                      : "pt-[3.5vw] max-[743px]:pt-[6vw]"
+                  } ${
+                    nextUsesBite
+                      ? "pb-[calc(7vw+var(--curve-depth))] max-[743px]:pb-[calc(12vw+var(--curve-depth))]"
+                      : "pb-[3.5vw] max-[743px]:pb-[6vw]"
+                  }`
             }`}
           >
             <div
-              className={`max-w-[1120px] mx-auto bg-[#FDFBE8] text-[#0D470C] rounded-[3vw] max-[743px]:rounded-[6vw] px-[4.5vw] max-[743px]:px-[6.5vw] pt-[5vw] max-[743px]:pt-[9vw] pb-[4.5vw] max-[743px]:pb-[8vw] relative shadow-[0.35vw_0.55vw_0_rgba(0,0,0,0.2)] ${
+              className={`max-w-[1120px] mx-auto bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] rounded-[3vw] max-[743px]:rounded-[6vw] px-[4.5vw] max-[743px]:px-[6.5vw] pt-[5vw] max-[743px]:pt-[9vw] pb-[4.5vw] max-[743px]:pb-[8vw] relative shadow-[0.35vw_0.55vw_0_rgba(23,59,42,0.16)] ${
                 !isBlueprint ? "md:rotate-[-0.5deg]" : ""
               }`}
             >
@@ -546,16 +603,16 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                 className="absolute top-[1.1vw] max-[743px]:top-[2.6vw] left-[2.2vw] right-[2.2vw] h-[0.52vw] max-[743px]:h-[1.4vw]"
                 style={{
                   backgroundImage:
-                    "radial-gradient(circle closest-side, #BDF400 96%, transparent)",
+                    "radial-gradient(circle closest-side, var(--color-accent) 96%, transparent)",
                   backgroundRepeat: "repeat-x",
                   backgroundSize: "1.32vw 100%",
                 }}
               />
 
-              <TagChip bg="#013900" ink="#B6FE00">
+              <TagChip bg="var(--color-dark)" ink="var(--color-accent)">
                 {block.eyebrow}
               </TagChip>
-              <h2 className="mt-[1.4vw] max-[743px]:mt-[4vw] font-heading font-extrabold uppercase text-[4.4vw] max-[743px]:text-[9.5vw] leading-[0.88] text-[#013900]">
+              <h2 className="mt-[1.4vw] max-[743px]:mt-[4vw] font-heading font-extrabold uppercase text-[4.4vw] max-[743px]:text-[9.5vw] leading-[0.88] text-[var(--color-dark)]">
                 {block.heading}
               </h2>
 
@@ -570,7 +627,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                   {block.paragraphs.map((p, pIdx) => (
                     <p
                       key={pIdx}
-                      className="font-body font-medium text-[1.16vw] max-[1279px]:text-[max(15px,1.16vw)] max-[743px]:text-[4vw] leading-[1.55] text-[#0D470C]/90"
+                      className="font-body font-medium text-[1.16vw] max-[1279px]:text-[max(15px,1.16vw)] max-[743px]:text-[4vw] leading-[1.55] text-[var(--color-dark)]/85"
                     >
                       {p}
                     </p>
@@ -579,7 +636,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
               )}
 
               {block.listTitle && (
-                <h3 className="mt-[2.6vw] max-[743px]:mt-[6vw] pt-[2vw] border-t-2 border-dotted border-[#DED7B5] font-heading font-extrabold uppercase text-[1.5vw] max-[1279px]:text-[max(16px,1.5vw)] max-[743px]:text-[5vw] tracking-wide text-[#754402]">
+                <h3 className="mt-[2.6vw] max-[743px]:mt-[6vw] pt-[2vw] border-t-2 border-dotted border-[var(--color-border)] font-heading font-extrabold uppercase text-[1.5vw] max-[1279px]:text-[max(16px,1.5vw)] max-[743px]:text-[5vw] tracking-wide text-[var(--color-text-muted)]">
                   {block.listTitle}
                 </h3>
               )}
@@ -590,14 +647,14 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                     {block.items.map((item, iIdx) => (
                       <li
                         key={iIdx}
-                        className="flex items-start gap-[0.95vw] max-[743px]:gap-[3vw] bg-[#EBE4C6]/75 rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.5vw] py-[1.15vw] max-[743px]:px-[4vw] max-[743px]:py-[3.5vw]"
+                        className="flex items-start gap-[0.95vw] max-[743px]:gap-[3vw] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-[1.5vw] max-[743px]:rounded-[3.5vw] px-[1.5vw] py-[1.15vw] max-[743px]:px-[4vw] max-[743px]:py-[3.5vw]"
                       >
-                        <span className="mt-0.5 w-[2vw] h-[2vw] max-[1279px]:w-[28px] max-[1279px]:h-[28px] shrink-0 rounded-full bg-[#013900] text-[#B6FE00] font-heading font-extrabold text-[1vw] max-[1279px]:text-[13px] grid place-items-center">
+                        <span className="mt-0.5 w-[2vw] h-[2vw] max-[1279px]:w-[28px] max-[1279px]:h-[28px] shrink-0 rounded-full bg-[var(--color-dark)] text-[var(--color-accent)] font-heading font-extrabold text-[1vw] max-[1279px]:text-[13px] grid place-items-center">
                           {iIdx + 1}
                         </span>
-                        <span className="font-body text-[1.08vw] max-[1279px]:text-[max(15px,1.08vw)] max-[743px]:text-[3.9vw] leading-[1.45] text-[#0D470C]">
+                        <span className="font-body text-[1.08vw] max-[1279px]:text-[max(15px,1.08vw)] max-[743px]:text-[3.9vw] leading-[1.45] text-[var(--color-dark)]/85">
                           {item.lead && (
-                            <strong className="font-bold text-[#013900]">
+                            <strong className="font-bold text-[var(--color-dark)]">
                               {item.lead}{" "}
                             </strong>
                           )}
@@ -611,15 +668,15 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                     {block.items.map((item, iIdx) => (
                       <li
                         key={iIdx}
-                        className="flex items-start gap-[0.85vw] max-[743px]:gap-[3vw] bg-[#EBE4C6]/65 rounded-[1.4vw] max-[743px]:rounded-[3.5vw] px-[1.35vw] py-[0.95vw] max-[743px]:px-[4vw] max-[743px]:py-[3vw]"
+                        className="flex items-start gap-[0.85vw] max-[743px]:gap-[3vw] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-[1.4vw] max-[743px]:rounded-[3.5vw] px-[1.35vw] py-[0.95vw] max-[743px]:px-[4vw] max-[743px]:py-[3vw]"
                       >
                         <span
-                          className="mt-[0.42em] w-[0.55vw] h-[0.55vw] max-[1279px]:w-[8px] max-[1279px]:h-[8px] shrink-0 rounded-full bg-[#013900]"
+                          className="mt-[0.42em] w-[0.55vw] h-[0.55vw] max-[1279px]:w-[8px] max-[1279px]:h-[8px] shrink-0 rounded-full bg-[var(--color-dark)]"
                           aria-hidden="true"
                         />
-                        <span className="font-body text-[1.08vw] max-[1279px]:text-[max(15px,1.08vw)] max-[743px]:text-[3.8vw] leading-[1.48] text-[#0D470C]">
+                        <span className="font-body text-[1.08vw] max-[1279px]:text-[max(15px,1.08vw)] max-[743px]:text-[3.8vw] leading-[1.48] text-[var(--color-dark)]/85">
                           {item.lead && (
-                            <strong className="font-bold text-[#013900]">
+                            <strong className="font-bold text-[var(--color-dark)]">
                               {item.lead}{" "}
                             </strong>
                           )}
@@ -632,7 +689,7 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
               )}
 
               {block.calloutQuote && (
-                <blockquote className="mt-[2.2vw] pl-[1.5vw] border-l-4 border-[#013900] font-note text-[1.5vw] max-[1279px]:text-[max(16px,1.5vw)] max-[743px]:text-[4.8vw] text-[#013900]">
+                <blockquote className="mt-[2.2vw] pl-[1.5vw] border-l-4 border-[var(--color-dark)] font-note text-[1.5vw] max-[1279px]:text-[max(16px,1.5vw)] max-[743px]:text-[4.8vw] text-[var(--color-dark)]">
                   “{block.calloutQuote}”
                 </blockquote>
               )}
@@ -648,16 +705,43 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             theme={theme}
           />
         );
+      case "brandIdentitySystemBlock":
+        return (
+          <BrandIdentitySystemBlockView
+            key={block._key || idx}
+            block={block}
+          />
+        );
+      case "brandShowcaseChapterBlock": {
+        const prevBlock = idx > 0 ? project.caseStudyBlocks[idx - 1] : null;
+        const prevIsDark = isDarkCaseStudyBlock(prevBlock);
+        const isDark = block.variant === "dark";
+        const useBite = isDark || prevIsDark;
+        const nextBlock =
+          idx < project.caseStudyBlocks.length - 1
+            ? project.caseStudyBlocks[idx + 1]
+            : null;
+        const nextUsesBite =
+          isDark ||
+          isDarkCaseStudyBlock(nextBlock) ||
+          nextBlock?._type === "insightStackBlock";
+
+        return (
+          <BrandShowcaseChapterBlockView
+            key={block._key || idx}
+            block={block}
+            useBite={useBite}
+            hasPrev={idx > 0}
+            nextUsesBite={nextUsesBite}
+          />
+        );
+      }
     }
   };
 
   const lastBlock = project.caseStudyBlocks[project.caseStudyBlocks.length - 1];
-  const lastIsDark =
-    lastBlock?._type === "impactMetricsBlock" ||
-    lastBlock?._type === "storySplitBlock" ||
-    lastBlock?._type === "screensFanBlock" ||
-    (lastBlock?._type === "editorialTextBlock" &&
-      (lastBlock.variant === "forest" || lastBlock.variant === "moment"));
+  const lastIsDark = isDarkCaseStudyBlock(lastBlock);
+  const resolvedPrev = prevProject || nextProject;
 
   return (
     <div ref={rootRef} className="w-full overflow-x-clip">
@@ -689,17 +773,17 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
             {project.title}
           </h1>
 
-          <div className="my-[-0.6vw] max-[743px]:my-[3vw] w-[26vw] max-[743px]:w-[58vw] aspect-square relative z-20">
-            <ProjectDisc project={project} />
-          </div>
-
           <WarpedText
             as="h2"
             lines={[project.descriptorWord]}
             arcDrop="-1.2vw"
             arcTilt="-5deg"
             animateChars
-            className="text-[11vw] max-[743px]:text-[19vw] leading-[0.78]"
+            className={`mt-[2vw] max-[743px]:mt-[4.5vw] leading-[0.78] ${
+              project.descriptorWord.length > 12
+                ? "text-[8.2vw] max-[743px]:text-[12.8vw]"
+                : "text-[11vw] max-[743px]:text-[19vw]"
+            }`}
           />
 
           <p className="mt-[2.5vw] max-[743px]:mt-[5vw] font-body font-semibold text-[1.3vw] max-[1279px]:text-[max(16px,1.3vw)] max-[743px]:text-[4.2vw] max-w-[54ch] leading-[1.4]">
@@ -714,10 +798,10 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
                 rel="noopener noreferrer"
                 onClick={() => playClick(540)}
                 aria-label={`Open live preview of ${project.title}`}
-                className="group inline-flex items-center gap-[0.9vw] max-[743px]:gap-[3vw] bg-[#FDFBE8] text-[#013900] rounded-full pl-[2vw] pr-[0.6vw] py-[0.6vw] max-[1279px]:pl-[max(22px,2vw)] max-[1279px]:pr-[max(8px,0.6vw)] max-[1279px]:py-[max(8px,0.6vw)] max-[743px]:pl-[6vw] max-[743px]:pr-[2vw] max-[743px]:py-[2vw] font-heading font-extrabold uppercase text-[1.4vw] max-[1279px]:text-[max(15px,1.4vw)] max-[743px]:text-[4.8vw] leading-none no-underline shadow-[0_0.35vw_0_rgba(0,0,0,0.22)] max-[743px]:shadow-[0_1.2vw_0_rgba(0,0,0,0.22)] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FDFBE8]"
+                className="group inline-flex items-center gap-[0.9vw] max-[743px]:gap-[3vw] bg-[var(--color-bg-main)] text-[var(--color-dark)] rounded-full pl-[2vw] pr-[0.6vw] py-[0.6vw] max-[1279px]:pl-[max(22px,2vw)] max-[1279px]:pr-[max(8px,0.6vw)] max-[1279px]:py-[max(8px,0.6vw)] max-[743px]:pl-[6vw] max-[743px]:pr-[2vw] max-[743px]:py-[2vw] font-heading font-extrabold uppercase text-[1.4vw] max-[1279px]:text-[max(15px,1.4vw)] max-[743px]:text-[4.8vw] leading-none no-underline shadow-[0_0.35vw_0_rgba(23,59,42,0.22)] max-[743px]:shadow-[0_1.2vw_0_rgba(23,59,42,0.22)] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-bg-main)]"
               >
                 <span>Live Preview</span>
-                <span className="w-[2.4vw] h-[2.4vw] max-[1279px]:w-[max(30px,2.4vw)] max-[1279px]:h-[max(30px,2.4vw)] max-[743px]:w-[8vw] max-[743px]:h-[8vw] rounded-full bg-[#013900] text-[#B6FE00] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+                <span className="w-[2.4vw] h-[2.4vw] max-[1279px]:w-[max(30px,2.4vw)] max-[1279px]:h-[max(30px,2.4vw)] max-[743px]:w-[8vw] max-[743px]:h-[8vw] rounded-full bg-[var(--color-dark)] text-[var(--color-accent)] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight className="w-[1.2vw] h-[1.2vw] max-[1279px]:w-[max(15px,1.2vw)] max-[1279px]:h-[max(15px,1.2vw)] max-[743px]:w-[4vw] max-[743px]:h-[4vw] stroke-[2.5]" />
                 </span>
               </a>
@@ -748,18 +832,50 @@ export function CaseStudyView({ project, nextProject }: CaseStudyViewProps) {
       {/* Dynamic CMS Case Study Narrative Blocks */}
       {project.caseStudyBlocks.map((block, idx) => renderBlock(block, idx))}
 
-      {/* Next Project Rounded Bottom Portal (Sweet Tape .next-up) */}
+      {/* Project Navigation Bar + Next Project Portal */}
       <section
-        className={`relative bg-[#B6FE00] px-[1.2vw] pb-[calc(5vw+var(--curve-depth))] ${
+        className={`relative bg-[var(--color-bg-secondary)] px-[1.2vw] pb-[calc(5vw+var(--curve-depth))] paper-grain ${
           lastIsDark
-            ? "-mt-[var(--curve-depth)] pt-[calc(3vw+var(--curve-depth))] section-bite paper-grain"
-            : "pt-[3vw]"
+            ? "-mt-[var(--curve-depth)] pt-[calc(3vw+var(--curve-depth))] section-bite"
+            : "-mt-[2px] pt-[calc(3vw+2px)]"
         }`}
       >
+        {/* Previous / Back to Projects / Next Rail */}
+        <nav
+          aria-label="Case study pagination"
+          className="max-w-[1380px] mx-auto px-[1.5vw] pb-[2.2vw] max-[743px]:pb-[5vw] flex flex-wrap items-center justify-between gap-[1.5vw] max-[743px]:gap-[3vw]"
+        >
+          <Link
+            href={`/work/${resolvedPrev.slug}`}
+            onClick={() => playClick(440)}
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] px-[1.5vw] py-[0.75vw] max-[1279px]:px-[18px] max-[1279px]:py-[10px] font-heading font-extrabold uppercase text-[1.05vw] max-[1279px]:text-[max(12px,1.05vw)] max-[743px]:text-[3.4vw] no-underline hover:bg-[var(--color-accent)] transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span>Prev: {resolvedPrev.title}</span>
+          </Link>
+
+          <Link
+            href="/#work-explorer"
+            onClick={() => playClick(460)}
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-dark)] text-[var(--color-accent)] px-[1.6vw] py-[0.75vw] max-[1279px]:px-[18px] max-[1279px]:py-[10px] font-heading font-extrabold uppercase text-[1.05vw] max-[1279px]:text-[max(12px,1.05vw)] max-[743px]:text-[3.4vw] no-underline hover:brightness-110 transition-all"
+          >
+            <span>Back to Projects</span>
+          </Link>
+
+          <Link
+            href={`/work/${nextProject.slug}`}
+            onClick={() => playClick(500)}
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-bg-main)] text-[var(--color-dark)] border border-[var(--color-border)] px-[1.5vw] py-[0.75vw] max-[1279px]:px-[18px] max-[1279px]:py-[10px] font-heading font-extrabold uppercase text-[1.05vw] max-[1279px]:text-[max(12px,1.05vw)] max-[743px]:text-[3.4vw] no-underline hover:bg-[var(--color-accent)] transition-colors"
+          >
+            <span>Next: {nextProject.title}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </Link>
+        </nav>
+
         <Link
           href={`/work/${nextProject.slug}`}
           onClick={() => playClick(540)}
-          className="group block no-underline focus-visible:outline-2 focus-visible:outline-[#013900]"
+          className="group block no-underline focus-visible:outline-2 focus-visible:outline-[var(--color-dark)]"
         >
           <div
             className="rounded-[6vw] max-[743px]:rounded-[11vw] pt-[4vw] max-[743px]:pt-[8vw] px-[3vw] overflow-hidden text-center transition-transform duration-300 ease-out group-hover:scale-[0.99]"

@@ -33,24 +33,38 @@ export function ProjectDisc({
       }
     : undefined;
 
-  const outerRing = sticker?.outerColor || theme?.bg || "#FA8005";
+  const outerRing = sticker?.outerColor || theme?.bg || "#D47A42";
   const normalizedRing = outerRing.toLowerCase();
   const innerFace =
-    normalizedRing === "#b6fe00"
-      ? "#E2FF8A"
-      : normalizedRing === "#2e3eac"
-        ? "#D9DFFF"
-        : normalizedRing === "#ff7b5f"
-          ? "#FFD8CE"
-          : normalizedRing === "#50cbff"
-            ? "#D7F4FF"
-            : "#FFF3AE";
+    normalizedRing === "#b7d77a" || normalizedRing === "#b6fe00"
+      ? "#E9EBDD"
+      : normalizedRing === "#e9ebdd" || normalizedRing === "#f5f4eb"
+        ? "#F5F4EB"
+        : normalizedRing === "#173b2a"
+          ? "#E9EBDD"
+          : normalizedRing === "#c7d6cc"
+            ? "#EEF2EE"
+            : normalizedRing === "#ded7c5"
+              ? "#F5F4EB"
+              : normalizedRing === "#58790c"
+                ? "#ECEFD9"
+                : normalizedRing === "#2c3a6e" || normalizedRing === "#2e3eac"
+                  ? "#E3E7F2"
+                : normalizedRing === "#5a8ca8" || normalizedRing === "#50cbff"
+                  ? "#E6EFF4"
+                  : "#F5F0E1";
 
-  const darkInk = "#111A10";
+  const darkInk = "var(--color-dark)";
   const bottomBadgeInk =
-    normalizedRing === "#b6fe00" || normalizedRing === "#f7d000"
-      ? "#013900"
-      : "#FFFFFF";
+    normalizedRing === "#b7d77a" ||
+    normalizedRing === "#e9ebdd" ||
+    normalizedRing === "#f5f4eb" ||
+    normalizedRing === "#c7d6cc" ||
+    normalizedRing === "#ded7c5" ||
+    normalizedRing === "#b6fe00" ||
+    normalizedRing === "#f7d000"
+      ? "var(--color-dark)"
+      : "#F5F4EB";
 
   const pillLabel = sticker?.pillLabel || "SATYAM";
   const mainLabel = sticker?.mainLabel || project?.discLabel || "WORK";
@@ -131,13 +145,13 @@ export function ProjectDisc({
         width="64"
         height="24"
         rx="12"
-        fill="#013900"
+        fill="var(--color-dark)"
       />
       <text
         x="160"
         y="108.5"
         textAnchor="middle"
-        fill="#B6FE00"
+        fill="var(--color-accent)"
         className="font-heading"
         style={{ fontSize: "13px", fontWeight: 800, letterSpacing: "0.08em" }}
       >
@@ -188,7 +202,7 @@ export function ProjectDisc({
 
       {/* Graphic Index / Barcode Accent */}
       <g transform="translate(120, 206)">
-        <rect width="80" height="22" rx="3" fill="#FFFFFF" opacity="0.85" />
+        <rect width="80" height="22" rx="3" fill="#F5F4EB" opacity="0.9" />
         {[4, 9, 12, 18, 22, 24, 30, 34, 39, 44, 47, 52, 56, 61, 65, 71, 74].map(
           (x, i) => (
             <rect

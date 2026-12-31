@@ -240,7 +240,7 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
     <section
       id="process"
       ref={sectionRef}
-      className="relative z-[25] -mt-[var(--curve-depth)] pt-[var(--curve-depth)] bg-[#B6FE00] text-[#013900] section-bite paper-grain overflow-x-clip"
+      className="relative z-[25] -mt-[var(--curve-depth)] pt-[var(--curve-depth)] bg-[var(--color-bg-main)] text-[var(--color-dark)] section-bite paper-grain overflow-x-clip"
       aria-label="Design Process: Research, Define, Design, Build"
     >
       {/* Desktop / Tablet Pinned 2D Arrow-Guided Horizontal Canvas */}
@@ -270,10 +270,10 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
                         ref={introRef}
                         className="absolute -top-[16.5vw] left-[2vw] w-[62vw] flex flex-col items-center text-center pointer-events-none"
                       >
-                        <TagChip bg="#013900" ink="#B6FE00" tiltDeg={-2}>
+                        <TagChip bg="var(--color-accent)" ink="var(--color-dark)" tiltDeg={-2}>
                           {data.processChip}
                         </TagChip>
-                        <h2 className="mt-[0.9vw] font-heading font-extrabold uppercase text-[4.6vw] leading-[0.82] tracking-[-0.03em] text-[#013900]">
+                        <h2 className="mt-[0.9vw] font-heading font-extrabold uppercase text-[4.6vw] leading-[0.82] tracking-[-0.03em] text-[var(--color-dark)]">
                           {data.processIntroHeadline.map((line) => (
                             <span key={line} className="block">
                               {line}
@@ -284,7 +284,7 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
                     )}
 
                     {/* Circled Index Number */}
-                    <div className="self-start mt-[1.5vw] w-[3.4vw] h-[3.4vw] rounded-full border-[2.5px] border-[#013900] flex items-center justify-center font-heading font-extrabold text-[1.8vw] text-[#013900] shrink-0 rotate-[-6deg]">
+                    <div className="self-start mt-[1.5vw] w-[3.4vw] h-[3.4vw] rounded-full border-[2.5px] border-[var(--color-dark)] bg-[var(--color-bg-secondary)] flex items-center justify-center font-heading font-extrabold text-[1.8vw] text-[var(--color-dark)] shrink-0 rotate-[-6deg]">
                       {stage.stepNumber}
                     </div>
 
@@ -293,7 +293,7 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
                       ref={(el) => {
                         titleRefs.current[idx] = el;
                       }}
-                      className="font-heading font-extrabold uppercase text-[21vw] leading-[0.8] tracking-[-0.02em] text-[#013900] select-none whitespace-nowrap"
+                      className="font-heading font-extrabold uppercase text-[21vw] leading-[0.8] tracking-[-0.02em] text-[var(--color-dark)] select-none whitespace-nowrap"
                     >
                       {stage.title}
                     </h3>
@@ -310,7 +310,7 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
                         <div className="w-[9.5vw] mx-auto -mb-[2vw] relative z-20">
                           <TapeStrip variant={stage.tapeVariant} />
                         </div>
-                        <div className="relative w-full h-full rounded-[4.2vw] overflow-hidden shadow-[-0.5vw_0.8vw_0_rgba(0,0,0,0.34)]">
+                        <div className="relative w-full h-full rounded-[4.2vw] overflow-hidden shadow-[-0.5vw_0.8vw_0_rgba(23,59,42,0.22)]">
                           <PortfolioImage
                             image={stage.cardImage}
                             sizes="22vw"
@@ -321,9 +321,9 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
 
                       {/* Handwritten Annotation + Summary */}
                       <div className="flex flex-col gap-[1.5vw] max-w-[18vw] shrink-0">
-                        <HandNote text={stage.noteText} inkColor="#013900" width="14vw" />
-                        <div className="bg-[#FDFBE8] text-[#0D470C] rounded-[1.5vw] p-[1.4vw] shadow-[0.4vw_0.6vw_0_rgba(0,0,0,0.22)] rotate-[1.8deg]">
-                          <span className="font-heading font-extrabold uppercase text-[1.1vw] tracking-wide block mb-[0.3vw] text-[#754402]">
+                        <HandNote text={stage.noteText} inkColor="var(--color-dark)" width="14vw" />
+                        <div className="bg-[var(--color-bg-secondary)] text-[var(--color-dark)] border border-[var(--color-border)] rounded-[1.5vw] p-[1.4vw] shadow-[0.4vw_0.6vw_0_rgba(23,59,42,0.14)] rotate-[1.8deg]">
+                          <span className="font-heading font-extrabold uppercase text-[1.1vw] tracking-wide block mb-[0.3vw] text-[var(--color-text-muted)]">
                             {stage.stickerLabel}
                           </span>
                           <p className="font-body font-semibold text-[1.02vw] leading-[1.35]">
@@ -341,7 +341,7 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
                         arrowRefs.current[idx] = el;
                       }}
                       viewBox="0 0 260 220"
-                      className={`w-[18vw] h-[15.2vw] shrink-0 text-[#013900]/80 ${
+                      className={`w-[18vw] h-[15.2vw] shrink-0 text-[var(--color-dark)]/70 ${
                         isLower ? "-scale-y-100" : ""
                       }`}
                       aria-hidden="true"
@@ -373,10 +373,10 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
       {/* Mobile Reworked Vertical Sequence (zero cramped shrinking or scroll trap) */}
       <div className="min-[744px]:hidden px-[5vw] py-[14vw] relative z-10">
         <div className="flex flex-col items-center text-center mb-[11vw]">
-          <TagChip bg="#013900" ink="#B6FE00" tiltDeg={-2}>
+          <TagChip bg="var(--color-accent)" ink="var(--color-dark)" tiltDeg={-2}>
             {data.processChip}
           </TagChip>
-          <h2 className="mt-[4vw] font-heading font-extrabold uppercase text-[13vw] leading-[0.82] tracking-[-0.03em] text-[#013900]">
+          <h2 className="mt-[4vw] font-heading font-extrabold uppercase text-[13vw] leading-[0.82] tracking-[-0.03em] text-[var(--color-dark)]">
             {data.processIntroHeadline.join(" ")}
           </h2>
         </div>
@@ -388,7 +388,7 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
               className="relative flex flex-col items-start gap-[4vw]"
             >
               <div className="flex items-center gap-[3vw]">
-                <span className="w-[10vw] h-[10vw] rounded-full border-2 border-[#013900] flex items-center justify-center font-heading font-extrabold text-[5vw]">
+                <span className="w-[10vw] h-[10vw] rounded-full border-2 border-[var(--color-dark)] bg-[var(--color-bg-secondary)] flex items-center justify-center font-heading font-extrabold text-[5vw]">
                   {stage.stepNumber}
                 </span>
                 <h3 className="font-heading font-extrabold uppercase text-[18vw] leading-[0.82] tracking-[-0.02em]">
@@ -400,7 +400,7 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
                 <div className="w-[34vw] mx-auto -mb-[5vw] relative z-20">
                   <TapeStrip variant={stage.tapeVariant} />
                 </div>
-                <div className="relative w-full aspect-square rounded-[9vw] overflow-hidden shadow-[1.4vw_2vw_0_rgba(0,0,0,0.3)]">
+                <div className="relative w-full aspect-square rounded-[9vw] overflow-hidden shadow-[1.4vw_2vw_0_rgba(23,59,42,0.22)]">
                   <PortfolioImage
                     image={stage.cardImage}
                     sizes="84vw"
@@ -409,8 +409,8 @@ export function ProcessTrack({ data }: ProcessTrackProps) {
                 </div>
               </div>
 
-              <div className="w-full bg-[#FDFBE8] text-[#0D470C] rounded-[5vw] p-[5.5vw] shadow-[1vw_1.4vw_0_rgba(0,0,0,0.22)]">
-                <p className="font-note text-[4.6vw] text-[#013900] mb-[2vw]">
+              <div className="w-full bg-[var(--color-bg-secondary)] text-[var(--color-dark)] border border-[var(--color-border)] rounded-[5vw] p-[5.5vw] shadow-[1vw_1.4vw_0_rgba(23,59,42,0.14)]">
+                <p className="font-note text-[4.6vw] text-[var(--color-text-muted)] mb-[2vw]">
                   {stage.noteText}
                 </p>
                 <p className="font-body font-semibold text-[4vw] leading-[1.4]">
