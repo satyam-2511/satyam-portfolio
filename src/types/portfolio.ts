@@ -19,6 +19,7 @@ export interface ImageAsset {
 export interface SeoMetadata {
   metaTitle?: string;
   metaDescription?: string;
+  keywords?: string[];
   ogImage?: ImageAsset;
   noIndex?: boolean;
 }

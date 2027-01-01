@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { getSiteSettings } from "@/lib/content";
+import { getSiteUrl } from "@/lib/seo";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -30,22 +31,58 @@ const nothingYouCouldDo = Nothing_You_Could_Do({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
+  const defaultTitle =
+    settings.defaultSeo.metaTitle ||
+    "Satyam Sharma — Product Designer & UI/UX Designer Portfolio";
+  const defaultDescription =
+    settings.defaultSeo.metaDescription ||
+    "Portfolio of Satyam Sharma, a Product Designer and UI/UX Architect focused on user research, interaction design, design systems, and thoughtful digital products.";
+  const ogImageUrl = settings.defaultSeo.ogImage?.url || "/images/studio-desk.jpg";
 
   return {
-    metadataBase: new URL(baseUrl),
+    metadataBase: new URL(siteUrl),
     title: {
-      default: settings.defaultSeo.metaTitle || `${settings.brandName} — Product Designer`,
-      template: `%s | ${settings.brandName}`,
+      default: defaultTitle,
+      template: "%s | Satyam Sharma — Product Designer",
     },
-    description: settings.defaultSeo.metaDescription,
+    description: defaultDescription,
+    keywords: settings.defaultSeo.keywords,
+    authors: [{ name: "Satyam Sharma", url: siteUrl }],
+    creator: "Satyam Sharma",
+    publisher: "Satyam Sharma",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
-      title: settings.defaultSeo.metaTitle || `${settings.brandName} — Product Designer`,
-      description: settings.defaultSeo.metaDescription,
+      title: defaultTitle,
+      description: defaultDescription,
+      url: "/",
+      siteName: "Satyam Sharma Portfolio",
+      locale: "en_IN",
       type: "website",
-      images: settings.defaultSeo.ogImage?.url
-        ? [{ url: settings.defaultSeo.ogImage.url }]
-        : [{ url: "/images/studio-desk.jpg" }],
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1152,
+          height: 864,
+          alt: "Satyam Sharma Product Design Studio Desk and Wireframes",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: defaultTitle,
+      description: defaultDescription,
+      images: [ogImageUrl],
     },
   };
 }

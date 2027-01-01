@@ -133,7 +133,6 @@ export function BrandIdentitySystemBlockView({
             <PortfolioImage
               image={block.paletteBoardImage}
               fill={false}
-              eager
               sizes="(max-width: 743px) 92vw, 94vw"
               className="w-full h-auto block"
             />
@@ -227,7 +226,6 @@ export function BrandIdentitySystemBlockView({
             <PortfolioImage
               image={block.typographyBoardImage}
               fill={false}
-              eager
               sizes="(max-width: 743px) 92vw, 94vw"
               className="w-full h-auto block"
             />

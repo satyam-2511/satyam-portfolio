@@ -164,14 +164,14 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
       <div className="js-hero-top relative z-10 w-full h-[52.08vw] max-[743px]:h-[146vw] bg-[var(--color-bg-main)] arc-cut paper-grain">
         <div className="relative z-10 flex flex-col items-center pt-[5.2vw] max-[743px]:pt-[44vw]">
           {/* Kicker flanking centered emblem */}
-          <div className="js-hero-kicker flex items-center justify-center gap-[9vw] max-[743px]:gap-[6vw] relative">
-            <p className="font-heading font-extrabold uppercase text-[var(--color-dark)] text-[2.347vw] max-[1279px]:text-[max(14px,2.347vw)] max-[743px]:text-[5.5vw] leading-[0.8] tracking-[-0.04em]">
+          <div className="js-hero-kicker flex items-center justify-center gap-[8vw] max-[743px]:gap-[4.5vw] px-[2vw] relative">
+            <p className="font-heading font-extrabold uppercase text-[var(--color-dark)] text-[2.347vw] max-[1279px]:text-[max(14px,2.347vw)] max-[743px]:text-[4.3vw] leading-[0.85] tracking-[-0.04em] whitespace-nowrap">
               {data.heroKickerLeft}
             </p>
-            <div className="w-[12.7vw] max-[743px]:w-[30vw] -my-[2.2vw] shrink-0">
+            <div className="w-[12.7vw] max-[743px]:w-[28vw] -my-[2.2vw] shrink-0">
               <BrandBadge variant="dark-on-lime" brandName={settings.brandName} />
             </div>
-            <p className="font-heading font-extrabold uppercase text-[var(--color-dark)] text-[2.347vw] max-[1279px]:text-[max(14px,2.347vw)] max-[743px]:text-[5.5vw] leading-[0.8] tracking-[-0.04em]">
+            <p className="font-heading font-extrabold uppercase text-[var(--color-dark)] text-[2.347vw] max-[1279px]:text-[max(14px,2.347vw)] max-[743px]:text-[4.3vw] leading-[0.85] tracking-[-0.04em] whitespace-nowrap">
               {data.heroKickerRight}
             </p>
           </div>
@@ -247,9 +247,9 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
             <TapeStrip variant="masking" />
           </div>
           <div className="bg-[var(--color-sticky-warm)] text-[var(--color-sticky-ink)] p-[2.6vw] max-[743px]:p-[7vw] shadow-[0.7vw_1.2vw_0_rgba(0,0,0,0.25)] relative">
-            <h3 className="font-heading font-extrabold uppercase text-[3vw] max-[743px]:text-[8.5vw] leading-none tracking-[-0.02em] mb-[1.4vw] max-[743px]:mb-[4vw]">
+            <h2 className="font-heading font-extrabold uppercase text-[3vw] max-[743px]:text-[8.5vw] leading-none tracking-[-0.02em] mb-[1.4vw] max-[743px]:mb-[4vw]">
               {data.stickyNoteTitle}
-            </h3>
+            </h2>
             <ul className="space-y-[0.95vw] max-[743px]:space-y-[3vw]">
               {data.stickyNoteItems.map((item) => (
                 <li
@@ -306,7 +306,6 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
             <PortfolioImage
               image={data.heroArtworkImage}
               sizes="(max-width: 743px) 82vw, 44vw"
-              priority
               className="object-cover"
             />
           </div>
@@ -317,10 +316,9 @@ export function HeroBoard({ data, settings }: HeroBoardProps) {
           <PortfolioImage
             image={{
               url: "/images/studio-desk.jpg",
-              alt: "Satyam UX wireframe notebook and design desk flat-lay",
+              alt: "Product design workspace of Satyam Sharma featuring mobile prototypes and wireframe notebooks",
             }}
             sizes="42vw"
-            priority
             className="object-cover"
           />
         </div>

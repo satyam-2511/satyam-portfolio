@@ -93,6 +93,7 @@ export function PhilosophyConveyorBands({
               }`}
             >
               {[...row, ...row].map((card, cIdx) => {
+                const isDuplicate = cIdx >= row.length;
                 const sizeCls =
                   card.size === "sm"
                     ? "w-[13.5vw] max-[743px]:w-[42vw] rounded-full"
@@ -104,6 +105,7 @@ export function PhilosophyConveyorBands({
                 return (
                   <div
                     key={`${rIdx}-${cIdx}`}
+                    aria-hidden={isDuplicate || undefined}
                     className={`relative h-[13.5vw] max-[743px]:h-[42vw] bg-[var(--color-dark-deep)] text-[var(--color-accent)] border border-[#26523C] overflow-hidden shrink-0 flex items-center justify-center ${sizeCls}`}
                   >
                     {card.image ? (
@@ -120,9 +122,9 @@ export function PhilosophyConveyorBands({
                           </span>
                         )}
                         <div>
-                          <h2 className="font-heading font-extrabold uppercase text-[2.7vw] max-[743px]:text-[8vw] leading-[0.88] tracking-[-0.02em]">
+                          <p className="font-heading font-extrabold uppercase text-[2.7vw] max-[743px]:text-[8vw] leading-[0.88] tracking-[-0.02em]">
                             {card.headline}
-                          </h2>
+                          </p>
                           {card.caption && (
                             <p className="font-note text-[1.1vw] max-[743px]:text-[3.5vw] text-[var(--color-bg-secondary)]/85 mt-1">
                               {card.caption}

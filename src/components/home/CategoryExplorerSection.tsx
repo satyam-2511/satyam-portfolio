@@ -108,7 +108,7 @@ export function CategoryExplorerSection({
                   </h2>
                 </div>
                 <p className="font-note text-[1.25vw] max-[1279px]:text-[max(14px,1.25vw)] max-[743px]:text-[4vw] text-[var(--color-bg-main)]/85 md:pr-[7vw] max-[743px]:pr-[16vw] shrink-0">
-                  choose a discipline or open a full case study ↘
+                  filter by discipline or open any case study to see the full UX story
                 </p>
               </div>
 

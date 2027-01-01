@@ -425,7 +425,7 @@ export function CaseStudyView({
                       <PortfolioImage
                         image={img}
                         fill={false}
-                        eager
+                        eager={gIdx === 0 && idx === 0}
                         sizes="(max-width: 743px) 94vw, 96vw"
                         className="w-full h-auto block"
                       />
@@ -497,9 +497,15 @@ export function CaseStudyView({
                         </span>
                         <div>
                           {item.lead && (
-                            <h3 className="font-heading font-extrabold uppercase text-[2vw] max-[1279px]:text-[max(20px,2vw)] max-[743px]:text-[6.2vw] leading-[0.95] text-[var(--color-dark)]">
-                              {item.lead}
-                            </h3>
+                            block.listTitle ? (
+                              <h4 className="font-heading font-extrabold uppercase text-[2vw] max-[1279px]:text-[max(20px,2vw)] max-[743px]:text-[6.2vw] leading-[0.95] text-[var(--color-dark)]">
+                                {item.lead}
+                              </h4>
+                            ) : (
+                              <h3 className="font-heading font-extrabold uppercase text-[2vw] max-[1279px]:text-[max(20px,2vw)] max-[743px]:text-[6.2vw] leading-[0.95] text-[var(--color-dark)]">
+                                {item.lead}
+                              </h3>
+                            )
                           )}
                           <p className="mt-[0.55vw] max-[743px]:mt-[2vw] font-body font-medium text-[1.08vw] max-[1279px]:text-[max(15px,1.08vw)] max-[743px]:text-[3.9vw] leading-[1.45] text-[var(--color-dark)]/80">
                             {item.body}
@@ -774,7 +780,7 @@ export function CaseStudyView({
           </h1>
 
           <WarpedText
-            as="h2"
+            as="p"
             lines={[project.descriptorWord]}
             arcDrop="-1.2vw"
             arcTilt="-5deg"
@@ -854,13 +860,23 @@ export function CaseStudyView({
             <span>Prev: {resolvedPrev.title}</span>
           </Link>
 
-          <Link
-            href="/#work-explorer"
-            onClick={() => playClick(460)}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-dark)] text-[var(--color-accent)] px-[1.6vw] py-[0.75vw] max-[1279px]:px-[18px] max-[1279px]:py-[10px] font-heading font-extrabold uppercase text-[1.05vw] max-[1279px]:text-[max(12px,1.05vw)] max-[743px]:text-[3.4vw] no-underline hover:brightness-110 transition-all"
-          >
-            <span>Back to Projects</span>
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-[1vw] max-[743px]:gap-[2.5vw]">
+            <Link
+              href="/#work-explorer"
+              onClick={() => playClick(460)}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--color-dark)] text-[var(--color-accent)] px-[1.6vw] py-[0.75vw] max-[1279px]:px-[18px] max-[1279px]:py-[10px] font-heading font-extrabold uppercase text-[1.05vw] max-[1279px]:text-[max(12px,1.05vw)] max-[743px]:text-[3.4vw] no-underline hover:brightness-110 transition-all"
+            >
+              <span>All Case Studies</span>
+            </Link>
+            <Link
+              href="/#contact"
+              onClick={() => playClick(480)}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] text-[var(--color-dark)] px-[1.6vw] py-[0.75vw] max-[1279px]:px-[18px] max-[1279px]:py-[10px] font-heading font-extrabold uppercase text-[1.05vw] max-[1279px]:text-[max(12px,1.05vw)] max-[743px]:text-[3.4vw] no-underline hover:brightness-95 transition-all"
+            >
+              <span>Discuss a Project</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0 stroke-[2.4]" />
+            </Link>
+          </div>
 
           <Link
             href={`/work/${nextProject.slug}`}

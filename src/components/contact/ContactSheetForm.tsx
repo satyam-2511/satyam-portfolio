@@ -246,7 +246,7 @@ export function ContactSheetForm({
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="TELL ME ABOUT YOUR PRODUCT OR IDEA *"
+                    placeholder="SHARE YOUR PRODUCT, ROLE OR TIMELINE *"
                     className="w-full h-[10.8vw] max-[1279px]:h-[130px] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-dark)] placeholder:text-[var(--color-text-muted)] placeholder:font-heading placeholder:font-bold rounded-[1.5vw] max-[743px]:rounded-[3.5vw] p-[1.6vw] max-[743px]:p-4 font-body font-semibold text-[max(16px,1.1vw)] resize-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
                   />
                 </label>

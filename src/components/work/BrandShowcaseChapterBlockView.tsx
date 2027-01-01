@@ -78,7 +78,7 @@ export function BrandShowcaseChapterBlockView({
         {/* Sticky Chapter Rows */}
         {block.chapters.length > 0 && (
           <div className="space-y-[6vw] max-[743px]:space-y-[11vw]">
-            {block.chapters.map((chapter, idx) => {
+            {block.chapters.map((chapter) => {
               const hasImage = Boolean(chapter.image);
               const imgRatio =
                 chapter.image?.width && chapter.image?.height
@@ -164,7 +164,6 @@ export function BrandShowcaseChapterBlockView({
                         <PortfolioImage
                           image={chapter.image}
                           fill={false}
-                          eager={idx < 2}
                           sizes="(max-width: 1023px) 92vw, 70vw"
                           className="w-full h-auto block"
                         />
@@ -227,7 +226,6 @@ export function BrandShowcaseChapterBlockView({
                   <PortfolioImage
                     image={hero}
                     fill={false}
-                    eager
                     sizes="(max-width: 743px) 94vw, 96vw"
                     className="w-full h-auto block"
                   />
