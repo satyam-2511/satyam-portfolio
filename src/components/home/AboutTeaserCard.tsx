@@ -26,13 +26,14 @@ export function AboutTeaserCard({ data, about }: AboutTeaserCardProps) {
 
     const ctx = gsap.context(() => {
       gsap.from(".js-about-teaser-char", {
-        yPercent: 120,
-        duration: 0.72,
-        stagger: 0.03,
+        yPercent: 112,
+        duration: 0.68,
+        stagger: 0.025,
         ease: "power3.out",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: el,
-          start: "top 72%",
+          start: "top 78%",
           once: true,
         },
       });
@@ -41,100 +42,86 @@ export function AboutTeaserCard({ data, about }: AboutTeaserCardProps) {
     return () => ctx.revert();
   }, []);
 
+  const focusAreas = about.skillGroups.flatMap((g) => g.items).slice(0, 6);
+
   return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-[27] w-full bg-[var(--color-bg-main)] px-[6vw] max-[743px]:px-[4.5vw] pt-[7vw] max-[743px]:pt-[12vw] pb-[calc(4vw+var(--curve-depth))] max-[743px]:pb-[calc(8vw+var(--curve-depth))]"
+      className="relative z-[27] w-full bg-[var(--color-bg-main)] text-[var(--color-dark)] paper-grain overflow-x-clip px-[clamp(20px,5.5vw,92px)] pt-[clamp(64px,7.5vw,120px)] pb-[calc(clamp(64px,7.5vw,120px)+var(--curve-depth))]"
       aria-label="About Satyam Sharma"
     >
-      <div className="relative flex justify-center">
-        {/* Centered Deep Forest Green Squircle Bio & Capabilities Card */}
-        <div className="w-full max-w-[1100px] rounded-[7vw] max-[743px]:rounded-[13vw] bg-[var(--color-dark)] text-[var(--color-accent)] px-[5vw] max-[743px]:px-[6.5vw] py-[4.5vw] max-[743px]:py-[10vw] flex flex-col items-center text-center shadow-[0.25vw_0.45vw_0_rgba(23,59,42,0.18)]">
-          <h2 className="font-heading font-extrabold uppercase text-[6.4vw] max-[743px]:text-[14.5vw] leading-[0.84] tracking-[-0.03em] overflow-hidden">
+      <div className="max-w-[1280px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-[clamp(28px,5vw,84px)] items-start">
+        {/* Left: Pure Editorial Headline & Role */}
+        <div>
+          <h2 className="font-heading font-extrabold uppercase text-[clamp(3.1rem,6.4vw,5.8rem)] max-[743px]:text-[14vw] leading-[0.84] tracking-[-0.03em] text-[var(--color-dark)] overflow-hidden">
             {data.aboutTeaserHeadline.split(" ").map((word, idx) => (
-              <span key={`${word}-${idx}`} className="inline-block overflow-hidden mx-[0.11em]">
-                <span className="js-about-teaser-char inline-block">{word}</span>
+              <span
+                key={`${word}-${idx}`}
+                className="inline-block overflow-hidden mr-[0.2em]"
+              >
+                <span className="js-about-teaser-char inline-block">
+                  {word}
+                </span>
               </span>
             ))}
           </h2>
 
-          <p className="font-body font-semibold text-[1.15vw] max-[1279px]:text-[max(15px,1.15vw)] max-[743px]:text-[4vw] leading-[1.46] max-w-[54ch] text-[var(--color-bg-main)]/92 mt-[1.8vw] max-[743px]:mt-[5vw]">
+          <p className="mt-[clamp(14px,1.5vw,22px)] inline-flex items-center gap-2 font-body text-[clamp(13px,0.98vw,15px)] font-semibold tracking-[0.02em] text-[var(--color-text-muted)]">
+            <span
+              className="inline-block w-[7px] h-[7px] rounded-full bg-[var(--color-accent)] border border-[var(--color-dark)] shrink-0"
+              aria-hidden="true"
+            />
+            <span>{about.heroSubLine}</span>
+          </p>
+        </div>
+
+        {/* Right: Minimal Human Bio, Clean Inline Focus Line & Simple Actions */}
+        <div className="flex flex-col items-start">
+          <p className="font-body font-medium text-[clamp(1.12rem,1.42vw,1.46rem)] leading-[1.52] text-[var(--color-dark)] max-w-[50ch]">
             {data.aboutTeaserCopy}
           </p>
 
-          <p className="font-body font-normal text-[1.02vw] max-[1279px]:text-[max(14px,1.02vw)] max-[743px]:text-[3.7vw] leading-[1.52] max-w-[60ch] text-[var(--color-bg-secondary)]/80 mt-[1vw] max-[743px]:mt-[3.5vw]">
-            {about.bioParagraphs[1]}
-          </p>
-
-          {/* Categorised Core Skills & Capabilities */}
-          <div className="mt-[2.8vw] max-[743px]:mt-[7vw] w-full grid grid-cols-1 md:grid-cols-3 gap-[1.4vw] max-[743px]:gap-[4vw] text-left">
-            {about.skillGroups.map((group) => (
-              <div
-                key={group.category}
-                className="rounded-[1.6vw] max-[743px]:rounded-[4.5vw] border border-[var(--color-accent)]/25 bg-white/[0.04] p-[1.5vw] max-[743px]:p-[5vw]"
-              >
-                <h3 className="font-heading font-extrabold uppercase text-[1.22vw] max-[1279px]:text-[max(14px,1.22vw)] max-[743px]:text-[4.4vw] tracking-wide text-[var(--color-accent)] mb-[0.85vw] max-[743px]:mb-[2.8vw]">
-                  {group.category}
-                </h3>
-                <ul className="flex flex-wrap gap-[0.45vw] max-[743px]:gap-[2vw] list-none p-0 m-0">
-                  {group.items.map((skill) => (
-                    <li
-                      key={skill}
-                      className="px-[0.75vw] py-[0.3vw] max-[743px]:px-[2.8vw] max-[743px]:py-[1vw] rounded-full border border-[var(--color-accent)]/35 text-[0.84vw] max-[1279px]:text-[max(12px,0.84vw)] max-[743px]:text-[3.1vw] font-body font-medium text-[var(--color-bg-main)]/90"
+          <div className="mt-[clamp(22px,2.4vw,34px)] pt-[clamp(16px,1.6vw,22px)] border-t border-[var(--color-border)] w-full max-w-[52ch]">
+            <ul
+              aria-label="Core design focus areas"
+              className="flex flex-wrap items-center gap-x-[10px] gap-y-[6px] list-none p-0 m-0 font-body text-[clamp(13.5px,0.98vw,15px)] font-medium text-[var(--color-text-muted)]"
+            >
+              {focusAreas.map((item, idx) => (
+                <li key={item} className="inline-flex items-center gap-[10px]">
+                  <span>{item}</span>
+                  {idx < focusAreas.length - 1 && (
+                    <span
+                      className="text-[var(--color-border)] select-none"
+                      aria-hidden="true"
                     >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          {/* Concise Practice & Experience Timeline */}
-          <div className="mt-[1.8vw] max-[743px]:mt-[5vw] w-full rounded-[1.8vw] max-[743px]:rounded-[4.5vw] border border-[var(--color-accent)]/20 bg-white/[0.03] px-[2vw] py-[1.6vw] max-[743px]:p-[5vw] text-left">
-            <h3 className="font-heading font-extrabold uppercase text-[1.2vw] max-[1279px]:text-[max(14px,1.2vw)] max-[743px]:text-[4.2vw] tracking-wide text-[var(--color-accent)] mb-[1vw] max-[743px]:mb-[3vw]">
-              Background & Design Experience
-            </h3>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-[1.5vw] max-[743px]:gap-[4vw] list-none p-0 m-0">
-              {about.experience.map((item) => (
-                <li key={item.period} className="space-y-[0.35vw]">
-                  <span className="font-body text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent)]/85 block">
-                    {item.period}
-                  </span>
-                  <h4 className="font-heading font-extrabold uppercase text-[1.3vw] max-[1279px]:text-[max(15px,1.3vw)] max-[743px]:text-[4.5vw] leading-tight text-[var(--color-bg-main)]">
-                    {item.role}
-                  </h4>
-                  <p className="font-body font-semibold text-[0.9vw] max-[1279px]:text-[max(12px,0.9vw)] max-[743px]:text-[3.3vw] text-[var(--color-accent)]/80">
-                    {item.organization}
-                  </p>
-                  <p className="font-body text-[0.92vw] max-[1279px]:text-[max(13px,0.92vw)] max-[743px]:text-[3.4vw] leading-[1.45] text-[var(--color-bg-main)]/78">
-                    {item.summary}
-                  </p>
+                      /
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="mt-[2.4vw] max-[743px]:mt-[6.5vw] flex flex-wrap items-center justify-center gap-[1vw] max-[743px]:gap-[3vw]">
+          <div className="mt-[clamp(24px,2.6vw,38px)] flex flex-wrap items-center gap-[18px]">
             <Link
               href="/#work-explorer"
               onClick={() => playClick(520)}
-              className="group inline-flex items-center gap-[0.8vw] max-[743px]:gap-[2.5vw] bg-[var(--color-accent)] text-[var(--color-dark)] rounded-full pl-[1.6vw] pr-[0.5vw] py-[0.5vw] max-[743px]:pl-[5vw] max-[743px]:pr-[1.8vw] max-[743px]:py-[1.8vw] font-heading font-extrabold uppercase text-[1.35vw] max-[1279px]:text-[max(15px,1.35vw)] max-[743px]:text-[4.6vw] leading-none no-underline transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+              className="group inline-flex items-center gap-[0.75rem] pl-[1.35rem] pr-[0.45rem] py-[0.45rem] rounded-full bg-[var(--color-dark)] text-[var(--color-bg-main)] font-heading font-extrabold uppercase text-[clamp(14px,1.08vw,17px)] tracking-[0.01em] no-underline transition-transform duration-300 hover:-translate-y-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-dark)]"
             >
-              <span>Explore Case Studies</span>
-              <span className="w-[2.2vw] h-[2.2vw] max-[743px]:w-[7.5vw] max-[743px]:h-[7.5vw] rounded-full bg-[var(--color-dark)] text-[var(--color-accent)] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
-                <ArrowUpRight className="w-[1.1vw] h-[1.1vw] max-[743px]:w-[3.8vw] max-[743px]:h-[3.8vw] stroke-[2.5]" />
+              <span>Explore Selected Work</span>
+              <span className="grid place-items-center w-[1.95rem] h-[1.95rem] rounded-full bg-[var(--color-accent)] text-[var(--color-dark)] transition-transform duration-300 group-hover:rotate-45">
+                <ArrowUpRight className="w-[0.95rem] h-[0.95rem] stroke-[2.5]" />
               </span>
             </Link>
 
             <Link
               href="/#contact"
               onClick={() => playClick(480)}
-              className="inline-flex items-center gap-[0.6vw] rounded-full border border-[var(--color-accent)]/45 bg-transparent text-[var(--color-bg-main)] px-[1.5vw] py-[0.75vw] max-[1279px]:px-[20px] max-[1279px]:py-[11px] font-heading font-extrabold uppercase text-[1.25vw] max-[1279px]:text-[max(14px,1.25vw)] max-[743px]:text-[4.2vw] leading-none no-underline hover:bg-[var(--color-accent)] hover:text-[var(--color-dark)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+              className="inline-flex items-center gap-1.5 font-heading font-extrabold uppercase text-[clamp(14px,1.08vw,17px)] tracking-[0.01em] text-[var(--color-dark)] border-b-[1.5px] border-[var(--color-dark)]/40 hover:border-[var(--color-dark)] pb-[2px] no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-dark)]"
             >
               <span>Get in Touch</span>
-              <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+              <ArrowUpRight className="w-4 h-4 stroke-[2.3]" />
             </Link>
           </div>
         </div>
